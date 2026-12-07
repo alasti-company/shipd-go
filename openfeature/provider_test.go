@@ -245,6 +245,13 @@ func TestExactCohortsThroughOpenFeature(t *testing.T) {
 			t.Errorf("%s with %T(%v) = %t, %v; want %t", tc.key, tc.value, tc.value, got, err, tc.want)
 		}
 	}
+	for _, token := range []json.Number{"NaN", "Infinity", "1e400", "01", "bad-token"} {
+		ctx := of.NewEvaluationContext("eligible", map[string]any{"accountId": token})
+		result, err := client.BooleanValueDetails(context.Background(), "exact-number", false, ctx)
+		if err == nil || result.ErrorCode != of.InvalidContextCode {
+			t.Errorf("invalid numeric context %q = %+v, %v; want INVALID_CONTEXT", token, result, err)
+		}
+	}
 }
 
 func TestProviderRecoveryAndUpdates(t *testing.T) {

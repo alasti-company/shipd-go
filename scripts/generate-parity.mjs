@@ -9,12 +9,24 @@ const { snapshot, cases: shared } = JSON.parse(
   readFileSync(new URL("../testdata/evaluation.json", import.meta.url)),
 );
 // The pinned SDK predates exact membership. Keep its oracle on conditions it understands.
-const usesExactMembership = (condition) =>
-  condition.exactValues !== undefined || condition.conditions?.some(usesExactMembership);
-const unsupportedFlags = new Set();
+const segments = new Map(
+  Object.entries(snapshot.segments ?? {}).map(([key, segment]) => [segment.id || key, segment]),
+);
+function usesExactMembership(condition, depth = 0) {
+  if (depth > 8) return false;
+  if (condition.kind === "attribute") return condition.exactValues !== undefined;
+  const children =
+    condition.kind === "segment"
+      ? segments.get(condition.segmentId)?.conditions
+      : condition.conditions;
+  return children?.some((child) => usesExactMembership(child, depth + 1)) ?? false;
+}
 for (const [key, flag] of Object.entries(snapshot.flags)) {
-  if (flag.rules.some((rule) => rule.conditions?.some(usesExactMembership))) {
-    unsupportedFlags.add(key);
+  if (
+    flag.rules.some((rule) =>
+      (rule.conditions ?? [rule]).some((condition) => usesExactMembership(condition)),
+    )
+  ) {
     delete snapshot.flags[key];
   }
 }
@@ -38,7 +50,7 @@ const methods = {
   json: "getJson",
 };
 const cases = [];
-const contexts = shared.filter(({ key }) => !unsupportedFlags.has(key)).map((c) => c.context);
+const contexts = shared.map((c) => c.context);
 for (let i = 0; i < 256; i++)
   contexts.push({
     userId: `${["user", "用户", "😀", "𝒜"][i % 4]}-${i}`,

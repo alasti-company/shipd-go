@@ -12,20 +12,26 @@ const MaxExactNumber = 1<<53 - 1
 // ExactJSONNumber reads a number within the range where adjacent JSON integers
 // remain distinct across the Go and JavaScript SDKs.
 func ExactJSONNumber(token json.Number) (float64, bool) {
+	value, valid := finiteJSONNumber(token)
+	return value, valid && math.Abs(value) <= MaxExactNumber
+}
+
+func finiteJSONNumber(token json.Number) (float64, bool) {
 	value, err := token.Float64()
-	return value, err == nil && math.Abs(value) <= MaxExactNumber
+	return value, err == nil && !math.IsNaN(value) && !math.IsInf(value, 0) && json.Valid([]byte(token))
 }
 
 // NormalizeScalar converts Go scalar types to the SDK's JSON context values.
 func NormalizeScalar(value any) (any, bool) {
+	if token, ok := value.(json.Number); ok {
+		return string(token), true
+	}
 	value, ok := EvaluationScalar(value)
 	switch n := value.(type) {
 	case int64:
 		value = float64(n)
 	case uint64:
 		value = float64(n)
-	case json.Number:
-		value = string(n)
 	}
 	return value, ok
 }
@@ -36,7 +42,8 @@ func EvaluationScalar(value any) (any, bool) {
 		return nil, true
 	}
 	if n, ok := value.(json.Number); ok {
-		return n, true
+		_, valid := finiteJSONNumber(n)
+		return n, valid
 	}
 	v := reflect.ValueOf(value)
 	switch v.Kind() {
