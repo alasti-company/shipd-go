@@ -8,6 +8,28 @@ if (SDK_PACKAGE_VERSION !== "0.6.0")
 const { snapshot, cases: shared } = JSON.parse(
   readFileSync(new URL("../testdata/evaluation.json", import.meta.url)),
 );
+// The pinned SDK predates exact membership. Keep its oracle on conditions it understands.
+const segments = new Map(
+  Object.entries(snapshot.segments ?? {}).map(([key, segment]) => [segment.id || key, segment]),
+);
+function usesExactMembership(condition, depth = 0) {
+  if (depth > 8) return false;
+  if (condition.kind === "attribute") return condition.exactValues !== undefined;
+  const children =
+    condition.kind === "segment"
+      ? segments.get(condition.segmentId)?.conditions
+      : condition.conditions;
+  return children?.some((child) => usesExactMembership(child, depth + 1)) ?? false;
+}
+for (const [key, flag] of Object.entries(snapshot.flags)) {
+  if (
+    flag.rules.some((rule) =>
+      (rule.conditions ?? [rule]).some((condition) => usesExactMembership(condition)),
+    )
+  ) {
+    delete snapshot.flags[key];
+  }
+}
 const client = createClient({
   sdkKey: "parity-test",
   events: false,

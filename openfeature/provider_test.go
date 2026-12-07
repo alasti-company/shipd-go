@@ -210,6 +210,50 @@ func TestCallerDefaultsAndErrors(t *testing.T) {
 	}
 }
 
+func TestExactCohortsThroughOpenFeature(t *testing.T) {
+	body := strings.Replace(snapshot(1, false), `"flags": {`, `"flags": {
+		"exact-string": {
+			"type":"boolean","enabled":true,"fallthrough":{"kind":"boolean","value":false},
+			"rules":[{"id":"exact","conditions":[{"kind":"attribute","attribute":"accountId","operator":"in","value":[],"exactValues":["1"]}],"serve":{"kind":"boolean","value":true}}]
+		},
+		"exact-number": {
+			"type":"boolean","enabled":true,"fallthrough":{"kind":"boolean","value":false},
+			"rules":[{"id":"exact","conditions":[{"kind":"attribute","attribute":"accountId","operator":"in","value":[],"exactValues":[9007199254740991]}],"serve":{"kind":"boolean","value":true}}]
+		},`, 1)
+	options := optionsFor(t, func(w http.ResponseWriter, _ *http.Request) {
+		fmt.Fprint(w, body)
+	})
+	if err := of.SetProviderAndWait(shipdof.NewProvider(options)); err != nil {
+		t.Fatal(err)
+	}
+	client := of.NewClient("cohorts")
+	for _, tc := range []struct {
+		key   string
+		value any
+		want  bool
+	}{
+		{"exact-string", "1", true},
+		{"exact-string", json.Number("1"), false},
+		{"exact-number", int64(1<<53 - 1), true},
+		{"exact-number", int64(1 << 53), false},
+		{"exact-number", int64(1<<53 + 1), false},
+		{"exact-number", json.Number("9007199254740991"), true},
+		{"exact-number", json.Number("9007199254740993"), false},
+	} {
+		ctx := of.NewEvaluationContext("eligible", map[string]any{"accountId": tc.value})
+		if got, err := client.BooleanValue(context.Background(), tc.key, false, ctx); err != nil || got != tc.want {
+			t.Errorf("%s with %T(%v) = %t, %v; want %t", tc.key, tc.value, tc.value, got, err, tc.want)
+		}
+	}
+	for _, token := range []json.Number{"NaN", "Infinity", "1e400", "01", "bad-token"} {
+		ctx := of.NewEvaluationContext("eligible", map[string]any{"accountId": token})
+		result, err := client.BooleanValueDetails(context.Background(), "exact-number", false, ctx)
+		if err == nil || result.ErrorCode != of.InvalidContextCode {
+			t.Errorf("invalid numeric context %q = %+v, %v; want INVALID_CONTEXT", token, result, err)
+		}
+	}
+}
+
 func TestProviderRecoveryAndUpdates(t *testing.T) {
 	var stage atomic.Int32
 	options := optionsFor(t, func(w http.ResponseWriter, _ *http.Request) {

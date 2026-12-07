@@ -41,6 +41,16 @@ func (c ShipdConfig) normalized() (map[string]map[string]any, error) {
 		if strings.TrimSpace(key) == "" || key == "__proto__" {
 			return nil, fmt.Errorf("shipd: invalid or reserved flag key %q", key)
 		}
+		if target := definition.Targeting; target != nil {
+			if err := target.validateExactMembership(); err != nil {
+				return nil, fmt.Errorf("shipd: flag %q targeting: %w", key, err)
+			}
+			for environment, override := range target.Environments {
+				if err := override.validateExactMembership(); err != nil {
+					return nil, fmt.Errorf("shipd: flag %q targeting.environments.%s: %w", key, environment, err)
+				}
+			}
+		}
 		encoded, err := json.Marshal(definition)
 		if err != nil {
 			return nil, fmt.Errorf("shipd: flag %q must contain JSON-compatible values: %w", key, err)

@@ -1,8 +1,11 @@
 package config
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
+
+	"github.com/alasti-company/shipd-go/internal/traits"
 )
 
 // TraitDefinition declares an evaluation input used by this flag. Required is an
@@ -32,16 +35,66 @@ type Rule struct {
 
 // Condition is a serializable targeting expression. Groups support and/or.
 // Value is required for comparisons; use a slice for in and not_in.
+// ExactValues is a non-empty list used with in and an empty Value slice.
+// Use strings for IDs outside the JavaScript safe integer range.
 type Condition struct {
-	Kind       string      `json:"kind"`
-	Attribute  string      `json:"attribute,omitempty"`
-	Operator   string      `json:"operator,omitempty"`
-	Value      any         `json:"value,omitempty"`
-	Rollout    float64     `json:"rollout"`
-	Seed       string      `json:"seed,omitempty"`
-	SegmentID  string      `json:"segmentId,omitempty"`
-	Op         string      `json:"op,omitempty"`
-	Conditions []Condition `json:"conditions,omitempty"`
+	Kind        string      `json:"kind"`
+	Attribute   string      `json:"attribute,omitempty"`
+	Operator    string      `json:"operator,omitempty"`
+	Value       any         `json:"value,omitempty"`
+	ExactValues []any       `json:"exactValues,omitempty"`
+	Rollout     float64     `json:"rollout"`
+	Seed        string      `json:"seed,omitempty"`
+	SegmentID   string      `json:"segmentId,omitempty"`
+	Op          string      `json:"op,omitempty"`
+	Conditions  []Condition `json:"conditions,omitempty"`
+}
+
+const maxConditionGroupDepth = 8
+
+// Check author-provided lists before JSON encoding can omit empty lists or
+// normalization can round numeric candidates.
+func validateExactMembership(conditions []Condition, depth int) error {
+	for _, c := range conditions {
+		if c.Kind == "group" {
+			if depth >= maxConditionGroupDepth {
+				return fmt.Errorf("invalid condition group")
+			}
+			if err := validateExactMembership(c.Conditions, depth+1); err != nil {
+				return err
+			}
+		}
+		if c.ExactValues == nil {
+			continue
+		}
+		if c.Kind != "attribute" || c.Operator != "in" || len(c.ExactValues) == 0 {
+			return fmt.Errorf("exact membership requires an attribute in condition and at least one exact value")
+		}
+		for _, value := range c.ExactValues {
+			raw, err := json.Marshal(value)
+			if err != nil {
+				return err
+			}
+			if raw[0] == '-' || (raw[0] >= '0' && raw[0] <= '9') {
+				if _, valid := traits.ExactJSONNumber(json.Number(raw)); !valid {
+					return fmt.Errorf("numeric exact values must be within the JavaScript safe integer range; use strings for larger IDs")
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func (t *Targeting) validateExactMembership() error {
+	if t == nil {
+		return nil
+	}
+	for _, rule := range t.Rules {
+		if err := validateExactMembership(rule.Conditions, 0); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Serve is a typed value, disabled state, or sticky weighted split.
@@ -109,7 +162,7 @@ func validateCondition(c Condition, depth int) error {
 			return nil
 		}
 	case "group":
-		if depth >= 8 || len(c.Conditions) == 0 || (c.Op != "and" && c.Op != "or") {
+		if depth >= maxConditionGroupDepth || len(c.Conditions) == 0 || (c.Op != "and" && c.Op != "or") {
 			return fmt.Errorf("invalid condition group")
 		}
 		for _, child := range c.Conditions {
@@ -128,6 +181,13 @@ func validateCondition(c Condition, depth int) error {
 				return true
 			}
 			return false
+		}
+		if c.ExactValues != nil {
+			value, ok := c.Value.([]any)
+			if c.Operator != "in" || !ok || len(value) != 0 || len(c.ExactValues) == 0 {
+				return fmt.Errorf("exact membership requires in, an empty value list, and at least one exact value")
+			}
+			c.Value = c.ExactValues
 		}
 		switch c.Operator {
 		case "exists", "not_exists":
@@ -182,9 +242,13 @@ func validateTraits(c Condition, traits map[string]TraitDefinition) error {
 			return fmt.Errorf("ordered operator requires number or string trait")
 		}
 	}
-	values, ok := c.Value.([]any)
+	value := c.Value
+	if c.ExactValues != nil {
+		value = c.ExactValues
+	}
+	values, ok := value.([]any)
 	if !ok {
-		values = []any{c.Value}
+		values = []any{value}
 	}
 	for _, v := range values {
 		matches := false

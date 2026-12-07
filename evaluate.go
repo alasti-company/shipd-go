@@ -1,12 +1,15 @@
 package shipd
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
 	"reflect"
 	"strconv"
 	"strings"
 	"unicode/utf16"
+
+	"github.com/alasti-company/shipd-go/internal/traits"
 )
 
 // bucket deliberately hashes UTF-16 code units to match the TypeScript SDK,
@@ -73,6 +76,8 @@ func number(v any) (float64, bool) {
 			return 0, false
 		}
 		return jsNumber(s)
+	case json.Number:
+		return number(string(x))
 	default:
 		if v != nil {
 			r := reflect.ValueOf(v)
@@ -90,6 +95,9 @@ func number(v any) (float64, bool) {
 	}
 }
 func boolean(v any) (bool, bool) {
+	if n, ok := v.(json.Number); ok {
+		v = string(n)
+	}
 	switch x := v.(type) {
 	case bool:
 		return x, true
@@ -141,6 +149,35 @@ func equal(a, b any) bool {
 	}
 	return textValue(a) == textValue(b)
 }
+
+func exactTraitEqual(actual, candidate any) bool {
+	value := reflect.ValueOf(actual)
+	switch expected := candidate.(type) {
+	case string:
+		_, jsonNumber := actual.(json.Number)
+		return !jsonNumber && value.Kind() == reflect.String && value.String() == expected
+	case bool:
+		return value.Kind() == reflect.Bool && value.Bool() == expected
+	case float64:
+		if token, ok := actual.(json.Number); ok {
+			actualNumber, valid := traits.ExactJSONNumber(token)
+			return valid && actualNumber == expected
+		}
+		switch value.Kind() {
+		case reflect.Float32, reflect.Float64:
+			return value.Float() == expected
+		case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+			// The round trip prevents a large integer from matching its rounded float64 neighbor.
+			n := value.Int()
+			return expected >= -0x1p63 && expected < 0x1p63 && float64(n) == expected && int64(expected) == n
+		case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+			n := value.Uint()
+			return expected >= 0 && expected < 0x1p64 && float64(n) == expected && uint64(expected) == n
+		}
+	}
+	return false
+}
+
 func compare(a, b any) (int, bool) {
 	if a == nil || b == nil || nonfinite(a) || nonfinite(b) {
 		return 0, false
@@ -250,9 +287,17 @@ func matches(c condition, key string, ctx EvaluationContext, segments map[string
 			if !ok {
 				return false
 			}
+			matchesCandidate := equal
+			if c.Operator == "in" && c.ExactValues != nil {
+				if len(candidates) != 0 {
+					return false
+				}
+				candidates = c.ExactValues
+				matchesCandidate = exactTraitEqual
+			}
 			found := false
 			for _, candidate := range candidates {
-				if equal(actual, candidate) {
+				if matchesCandidate(actual, candidate) {
 					found = true
 					break
 				}

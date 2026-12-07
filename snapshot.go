@@ -1,10 +1,14 @@
 package shipd
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"math"
+
+	"github.com/alasti-company/shipd-go/internal/traits"
 )
 
 var (
@@ -18,16 +22,31 @@ var (
 
 func object(v any) (map[string]any, bool) { m, ok := v.(map[string]any); return m, ok }
 func str(v any) string                    { s, _ := v.(string); return s }
-func safeVersion(v any) bool {
-	n, ok := v.(float64)
-	return ok && n >= 0 && n <= maxSafeVersion && math.Trunc(n) == n
+func snapshotNumber(v any) (float64, bool) {
+	switch n := v.(type) {
+	case json.Number:
+		f, err := n.Float64()
+		return f, err == nil
+	case float64:
+		return n, true
+	default:
+		return 0, false
+	}
+}
+func snapshotVersion(v any) (int64, bool) {
+	n, ok := snapshotNumber(v)
+	if !ok || n < 0 || n > maxSafeVersion || math.Trunc(n) != n {
+		return 0, false
+	}
+	return int64(n), true
 }
 func trait(v any) bool {
 	switch v.(type) {
-	case string, bool, float64:
+	case string, bool:
 		return true
 	}
-	return false
+	_, ok := snapshotNumber(v)
+	return ok
 }
 func validValue(kind string, v any) bool {
 	switch kind {
@@ -38,7 +57,7 @@ func validValue(kind string, v any) bool {
 		_, ok := v.(string)
 		return ok
 	case "number":
-		_, ok := v.(float64)
+		_, ok := snapshotNumber(v)
 		return ok
 	case "json":
 		return true
@@ -68,7 +87,7 @@ func normalizeServe(v any, weighted bool) bool {
 			if !ok {
 				return false
 			}
-			w, ok := item["weight"].(float64)
+			w, ok := snapshotNumber(item["weight"])
 			if !ok || w <= 0 || !normalizeServe(item["serve"], false) {
 				return false
 			}
@@ -116,7 +135,10 @@ func normalizeCondition(v any, depth int) bool {
 	case "always":
 		return true
 	case "percentage":
-		rollout, _ := m["rollout"].(float64)
+		rollout, ok := snapshotNumber(m["rollout"])
+		if _, numeric := m["rollout"].(json.Number); numeric && !ok {
+			return false
+		}
 		m["rollout"] = math.Max(0, math.Min(100, rollout))
 		normalizeOptionalString(m, "seed")
 		normalizeOptionalString(m, "attribute")
@@ -144,6 +166,22 @@ func normalizeCondition(v any, depth int) bool {
 			if !ok {
 				return false
 			}
+			if exact, present := m["exactValues"]; present {
+				if str(m["operator"]) != "in" || len(vs) != 0 {
+					return false
+				}
+				vs, ok = exact.([]any)
+				if !ok || len(vs) == 0 {
+					return false
+				}
+				for _, v := range vs {
+					if token, numeric := v.(json.Number); numeric {
+						if _, safe := traits.ExactJSONNumber(token); !safe {
+							return false
+						}
+					}
+				}
+			}
 			for _, v := range vs {
 				if !trait(v) {
 					return false
@@ -158,22 +196,26 @@ func normalizeCondition(v any, depth int) bool {
 }
 func parseSnapshot(data []byte) (*snapshot, error) {
 	var raw map[string]any
-	if err := json.Unmarshal(data, &raw); err != nil || raw == nil {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	if err := decoder.Decode(&raw); err != nil || raw == nil || decoder.Decode(new(json.RawMessage)) != io.EOF {
 		return nil, ErrMalformedSnapshot
 	}
 	if v, exists := raw["schemaVersion"]; exists {
-		if !safeVersion(v) {
+		version, valid := snapshotVersion(v)
+		if !valid {
 			return nil, ErrMalformedSnapshot
 		}
-		if v != float64(SnapshotSchemaVersion) {
-			return nil, fmt.Errorf("%w %.0f; SDK supports version %d", ErrUnsupportedSchema, v, SnapshotSchemaVersion)
+		if version != SnapshotSchemaVersion {
+			return nil, fmt.Errorf("%w %d; SDK supports version %d", ErrUnsupportedSchema, version, SnapshotSchemaVersion)
 		}
-	} else {
-		raw["schemaVersion"] = float64(SnapshotSchemaVersion)
 	}
-	if str(raw["projectId"]) == "" || str(raw["environmentId"]) == "" || str(raw["environmentKey"]) == "" || !safeVersion(raw["version"]) {
+	raw["schemaVersion"] = SnapshotSchemaVersion
+	version, valid := snapshotVersion(raw["version"])
+	if str(raw["projectId"]) == "" || str(raw["environmentId"]) == "" || str(raw["environmentKey"]) == "" || !valid {
 		return nil, ErrMalformedSnapshot
 	}
+	raw["version"] = version
 	if _, ok := raw["generatedAt"].(string); !ok {
 		return nil, ErrMalformedSnapshot
 	}
@@ -193,12 +235,14 @@ func parseSnapshot(data []byte) (*snapshot, error) {
 		if _, ok := f["enabled"].(bool); !ok {
 			return nil, ErrMalformedSnapshot
 		}
-		if version, exists := f["version"]; exists {
-			if !safeVersion(version) {
+		if v, exists := f["version"]; exists {
+			version, valid := snapshotVersion(v)
+			if !valid {
 				return nil, ErrMalformedSnapshot
 			}
+			f["version"] = version
 		} else {
-			f["version"] = float64(0)
+			f["version"] = 0
 		}
 		if !normalizeServe(f["fallthrough"], true) {
 			return nil, ErrMalformedSnapshot
