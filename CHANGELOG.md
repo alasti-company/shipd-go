@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/alasti-company/shipd-go/compare/v0.4.0...v0.5.0) (2026-12-07)
+
+
+### Features
+
+* match typed rollout cohorts exactly ([ac49286](https://github.com/alasti-company/shipd-go/commit/ac4928683c9816b3fefca27efeba61f92d8445c6))
+
+
+### Bug Fixes
+
+* preserve exact cohort types and numeric precision ([1a2358d](https://github.com/alasti-company/shipd-go/commit/1a2358d5a67e68e557ac5f58665ddfd12ec35daa))
+* preserve legacy Go snapshot and config decoding ([36c46a9](https://github.com/alasti-company/shipd-go/commit/36c46a92c6216d2c3a4284f89385056bf3214caf))
+* validate numeric contexts and expand parity coverage ([50bd505](https://github.com/alasti-company/shipd-go/commit/50bd505953250f90c1e8615a1c03782947328f5b))
+
 ## [0.4.0](https://github.com/alasti-company/shipd-go/compare/v0.3.0...v0.4.0) (2026-11-24)
 
 
