@@ -33,9 +33,12 @@ func snapshotNumber(v any) (float64, bool) {
 		return 0, false
 	}
 }
-func safeVersion(v any) bool {
+func snapshotVersion(v any) (int64, bool) {
 	n, ok := snapshotNumber(v)
-	return ok && n >= 0 && n <= maxSafeVersion && math.Trunc(n) == n
+	if !ok || n < 0 || n > maxSafeVersion || math.Trunc(n) != n {
+		return 0, false
+	}
+	return int64(n), true
 }
 func trait(v any) bool {
 	switch v.(type) {
@@ -199,19 +202,20 @@ func parseSnapshot(data []byte) (*snapshot, error) {
 		return nil, ErrMalformedSnapshot
 	}
 	if v, exists := raw["schemaVersion"]; exists {
-		if !safeVersion(v) {
+		version, valid := snapshotVersion(v)
+		if !valid {
 			return nil, ErrMalformedSnapshot
 		}
-		version, _ := snapshotNumber(v)
-		if version != float64(SnapshotSchemaVersion) {
-			return nil, fmt.Errorf("%w %.0f; SDK supports version %d", ErrUnsupportedSchema, version, SnapshotSchemaVersion)
+		if version != SnapshotSchemaVersion {
+			return nil, fmt.Errorf("%w %d; SDK supports version %d", ErrUnsupportedSchema, version, SnapshotSchemaVersion)
 		}
-	} else {
-		raw["schemaVersion"] = float64(SnapshotSchemaVersion)
 	}
-	if str(raw["projectId"]) == "" || str(raw["environmentId"]) == "" || str(raw["environmentKey"]) == "" || !safeVersion(raw["version"]) {
+	raw["schemaVersion"] = SnapshotSchemaVersion
+	version, valid := snapshotVersion(raw["version"])
+	if str(raw["projectId"]) == "" || str(raw["environmentId"]) == "" || str(raw["environmentKey"]) == "" || !valid {
 		return nil, ErrMalformedSnapshot
 	}
+	raw["version"] = version
 	if _, ok := raw["generatedAt"].(string); !ok {
 		return nil, ErrMalformedSnapshot
 	}
@@ -231,12 +235,14 @@ func parseSnapshot(data []byte) (*snapshot, error) {
 		if _, ok := f["enabled"].(bool); !ok {
 			return nil, ErrMalformedSnapshot
 		}
-		if version, exists := f["version"]; exists {
-			if !safeVersion(version) {
+		if v, exists := f["version"]; exists {
+			version, valid := snapshotVersion(v)
+			if !valid {
 				return nil, ErrMalformedSnapshot
 			}
+			f["version"] = version
 		} else {
-			f["version"] = float64(0)
+			f["version"] = 0
 		}
 		if !normalizeServe(f["fallthrough"], true) {
 			return nil, ErrMalformedSnapshot

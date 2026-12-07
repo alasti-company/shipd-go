@@ -50,25 +50,51 @@ type Condition struct {
 	Conditions  []Condition `json:"conditions,omitempty"`
 }
 
-func (c Condition) MarshalJSON() ([]byte, error) {
-	if c.ExactValues != nil {
-		if len(c.ExactValues) == 0 {
-			return nil, fmt.Errorf("exact membership requires at least one exact value")
+const maxConditionGroupDepth = 8
+
+// Check author-provided lists before JSON encoding can omit empty lists or
+// normalization can round numeric candidates.
+func validateExactMembership(conditions []Condition, depth int) error {
+	for _, c := range conditions {
+		if c.Kind == "group" {
+			if depth >= maxConditionGroupDepth {
+				return fmt.Errorf("invalid condition group")
+			}
+			if err := validateExactMembership(c.Conditions, depth+1); err != nil {
+				return err
+			}
+		}
+		if c.ExactValues == nil {
+			continue
+		}
+		if c.Kind != "attribute" || c.Operator != "in" || len(c.ExactValues) == 0 {
+			return fmt.Errorf("exact membership requires an attribute in condition and at least one exact value")
 		}
 		for _, value := range c.ExactValues {
 			raw, err := json.Marshal(value)
 			if err != nil {
-				return nil, err
+				return err
 			}
 			if raw[0] == '-' || (raw[0] >= '0' && raw[0] <= '9') {
 				if _, valid := traits.ExactJSONNumber(json.Number(raw)); !valid {
-					return nil, fmt.Errorf("numeric exact values must be within the JavaScript safe integer range; use strings for larger IDs")
+					return fmt.Errorf("numeric exact values must be within the JavaScript safe integer range; use strings for larger IDs")
 				}
 			}
 		}
 	}
-	type wireCondition Condition
-	return json.Marshal(wireCondition(c))
+	return nil
+}
+
+func (t *Targeting) validateExactMembership() error {
+	if t == nil {
+		return nil
+	}
+	for _, rule := range t.Rules {
+		if err := validateExactMembership(rule.Conditions, 0); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Serve is a typed value, disabled state, or sticky weighted split.
@@ -136,7 +162,7 @@ func validateCondition(c Condition, depth int) error {
 			return nil
 		}
 	case "group":
-		if depth >= 8 || len(c.Conditions) == 0 || (c.Op != "and" && c.Op != "or") {
+		if depth >= maxConditionGroupDepth || len(c.Conditions) == 0 || (c.Op != "and" && c.Op != "or") {
 			return fmt.Errorf("invalid condition group")
 		}
 		for _, child := range c.Conditions {

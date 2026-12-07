@@ -136,6 +136,23 @@ func TestExactMembershipConfigValidation(t *testing.T) {
 	}
 }
 
+func TestCyclicConditionGroupsReturnErrors(t *testing.T) {
+	children := make([]Condition, 1)
+	children[0] = Condition{Kind: "group", Op: "and", Conditions: children}
+	if _, err := json.Marshal(children); err == nil {
+		t.Fatal("JSON encoder accepted a cyclic group")
+	}
+	c := ShipdConfig{
+		"cyclic": {Type: "boolean", Default: false, Targeting: &Targeting{
+			Enabled: true, Fallthrough: Serve{Kind: "boolean", Value: false},
+			Rules: []Rule{{ID: "cyclic", Conditions: children, Serve: Serve{Kind: "boolean", Value: true}}},
+		}},
+	}
+	if err := c.Validate(); err == nil {
+		t.Fatal("config validation accepted a cyclic group")
+	}
+}
+
 func TestEmptyConfig(t *testing.T) {
 	for _, Config := range []ShipdConfig{nil, {}} {
 		data, err := json.Marshal(Config)

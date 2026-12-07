@@ -90,6 +90,22 @@ func TestSnapshotRejectsUnsupportedSchema(t *testing.T) {
 	}
 }
 
+func TestSnapshotAcceptsIntegralVersionSpellings(t *testing.T) {
+	for _, token := range []string{"1.0", "1e0"} {
+		t.Run(token, func(t *testing.T) {
+			raw := strings.ReplaceAll(wire(1, true), `"version":1`, `"version":`+token)
+			raw = strings.Replace(raw, `"schemaVersion":1`, `"schemaVersion":`+token, 1)
+			snapshot, err := parseSnapshot([]byte(raw))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if snapshot.SchemaVersion != 1 || snapshot.Version != 1 || snapshot.Flags["new-checkout"].Version != 1 {
+				t.Fatalf("unexpected normalized versions in %+v", snapshot)
+			}
+		})
+	}
+}
+
 func TestSnapshotExactNumbersStayInSafeRange(t *testing.T) {
 	for _, tc := range []struct {
 		membership string
