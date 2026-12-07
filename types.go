@@ -128,15 +128,16 @@ type segment struct {
 	Conditions []condition `json:"conditions"`
 }
 type condition struct {
-	Kind       string      `json:"kind"`
-	Attribute  string      `json:"attribute"`
-	Operator   string      `json:"operator"`
-	Value      any         `json:"value"`
-	Rollout    float64     `json:"rollout"`
-	Seed       string      `json:"seed"`
-	SegmentID  string      `json:"segmentId"`
-	Op         string      `json:"op"`
-	Conditions []condition `json:"conditions"`
+	Kind        string      `json:"kind"`
+	Attribute   string      `json:"attribute"`
+	Operator    string      `json:"operator"`
+	Value       any         `json:"value"`
+	ExactValues []any       `json:"exactValues"`
+	Rollout     float64     `json:"rollout"`
+	Seed        string      `json:"seed"`
+	SegmentID   string      `json:"segmentId"`
+	Op          string      `json:"op"`
+	Conditions  []condition `json:"conditions"`
 }
 type serve struct {
 	Kind       string      `json:"kind"`

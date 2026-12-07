@@ -1453,6 +1453,102 @@
         },
         "reason": "fallthrough"
       }
+    },
+    {
+      "name": "exact-cohort-string: \"001\"",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "001"}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": true}, "reason": "rule_match", "ruleId": "exact-cohort-string-stage"}
+    },
+    {
+      "name": "exact-cohort-string: \"1\"",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "1"}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-string: 1",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": 1}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-string: \" 001\"",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": " 001"}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-string: null",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": null}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-string: missing",
+      "key": "exact-cohort-string",
+      "context": {"userId": "eligible-user", "attributes": {}},
+      "expected": {"key": "exact-cohort-string", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-number: 1",
+      "key": "exact-cohort-number",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": 1}},
+      "expected": {"key": "exact-cohort-number", "serve": {"kind": "boolean", "value": true}, "reason": "rule_match", "ruleId": "exact-cohort-number-stage"}
+    },
+    {
+      "name": "exact-cohort-number: \"1\"",
+      "key": "exact-cohort-number",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "1"}},
+      "expected": {"key": "exact-cohort-number", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-number: \"001\"",
+      "key": "exact-cohort-number",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "001"}},
+      "expected": {"key": "exact-cohort-number", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-number: true",
+      "key": "exact-cohort-number",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": true}},
+      "expected": {"key": "exact-cohort-number", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-number: 2",
+      "key": "exact-cohort-number",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": 2}},
+      "expected": {"key": "exact-cohort-number", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-boolean: false",
+      "key": "exact-cohort-boolean",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": false}},
+      "expected": {"key": "exact-cohort-boolean", "serve": {"kind": "boolean", "value": true}, "reason": "rule_match", "ruleId": "exact-cohort-boolean-stage"}
+    },
+    {
+      "name": "exact-cohort-boolean: \"false\"",
+      "key": "exact-cohort-boolean",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "false"}},
+      "expected": {"key": "exact-cohort-boolean", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-boolean: \"0\"",
+      "key": "exact-cohort-boolean",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": "0"}},
+      "expected": {"key": "exact-cohort-boolean", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-boolean: 0",
+      "key": "exact-cohort-boolean",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": 0}},
+      "expected": {"key": "exact-cohort-boolean", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
+    },
+    {
+      "name": "exact-cohort-boolean: true",
+      "key": "exact-cohort-boolean",
+      "context": {"userId": "eligible-user", "attributes": {"cohort": true}},
+      "expected": {"key": "exact-cohort-boolean", "serve": {"kind": "boolean", "value": false}, "reason": "fallthrough"}
     }
   ],
   "snapshot": {
@@ -2600,6 +2696,60 @@
           "kind": "boolean",
           "value": false
         }
+      },
+      "exact-cohort-string": {
+        "key": "exact-cohort-string",
+        "type": "boolean",
+        "default": false,
+        "enabled": true,
+        "version": 1,
+        "rules": [
+          {
+            "id": "exact-cohort-string-stage",
+            "conditions": [
+              {"kind": "attribute", "attribute": "cohort", "operator": "in", "value": [], "exactValues": ["001"]},
+              {"kind": "percentage", "rollout": 100}
+            ],
+            "serve": {"kind": "boolean", "value": true}
+          }
+        ],
+        "fallthrough": {"kind": "boolean", "value": false}
+      },
+      "exact-cohort-number": {
+        "key": "exact-cohort-number",
+        "type": "boolean",
+        "default": false,
+        "enabled": true,
+        "version": 1,
+        "rules": [
+          {
+            "id": "exact-cohort-number-stage",
+            "conditions": [
+              {"kind": "attribute", "attribute": "cohort", "operator": "in", "value": [], "exactValues": [1]},
+              {"kind": "percentage", "rollout": 100}
+            ],
+            "serve": {"kind": "boolean", "value": true}
+          }
+        ],
+        "fallthrough": {"kind": "boolean", "value": false}
+      },
+      "exact-cohort-boolean": {
+        "key": "exact-cohort-boolean",
+        "type": "boolean",
+        "default": false,
+        "enabled": true,
+        "version": 1,
+        "rules": [
+          {
+            "id": "exact-cohort-boolean-stage",
+            "conditions": [
+              {"kind": "attribute", "attribute": "cohort", "operator": "in", "value": [], "exactValues": [false]},
+              {"kind": "percentage", "rollout": 100}
+            ],
+            "serve": {"kind": "boolean", "value": true}
+          }
+        ],
+        "fallthrough": {"kind": "boolean", "value": false}
       }
     },
     "segments": {

@@ -32,16 +32,18 @@ type Rule struct {
 
 // Condition is a serializable targeting expression. Groups support and/or.
 // Value is required for comparisons; use a slice for in and not_in.
+// ExactValues is used with in and an empty Value slice for type-exact membership.
 type Condition struct {
-	Kind       string      `json:"kind"`
-	Attribute  string      `json:"attribute,omitempty"`
-	Operator   string      `json:"operator,omitempty"`
-	Value      any         `json:"value,omitempty"`
-	Rollout    float64     `json:"rollout"`
-	Seed       string      `json:"seed,omitempty"`
-	SegmentID  string      `json:"segmentId,omitempty"`
-	Op         string      `json:"op,omitempty"`
-	Conditions []Condition `json:"conditions,omitempty"`
+	Kind        string      `json:"kind"`
+	Attribute   string      `json:"attribute,omitempty"`
+	Operator    string      `json:"operator,omitempty"`
+	Value       any         `json:"value,omitempty"`
+	ExactValues []any       `json:"exactValues,omitempty"`
+	Rollout     float64     `json:"rollout"`
+	Seed        string      `json:"seed,omitempty"`
+	SegmentID   string      `json:"segmentId,omitempty"`
+	Op          string      `json:"op,omitempty"`
+	Conditions  []Condition `json:"conditions,omitempty"`
 }
 
 // Serve is a typed value, disabled state, or sticky weighted split.
@@ -129,6 +131,13 @@ func validateCondition(c Condition, depth int) error {
 			}
 			return false
 		}
+		if c.ExactValues != nil {
+			value, ok := c.Value.([]any)
+			if c.Operator != "in" || !ok || len(value) != 0 || len(c.ExactValues) == 0 {
+				return fmt.Errorf("exact membership requires in, an empty value list, and at least one exact value")
+			}
+			c.Value = c.ExactValues
+		}
 		switch c.Operator {
 		case "exists", "not_exists":
 			return nil
@@ -182,9 +191,13 @@ func validateTraits(c Condition, traits map[string]TraitDefinition) error {
 			return fmt.Errorf("ordered operator requires number or string trait")
 		}
 	}
-	values, ok := c.Value.([]any)
+	value := c.Value
+	if c.ExactValues != nil {
+		value = c.ExactValues
+	}
+	values, ok := value.([]any)
 	if !ok {
-		values = []any{c.Value}
+		values = []any{value}
 	}
 	for _, v := range values {
 		matches := false

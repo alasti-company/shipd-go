@@ -112,6 +112,17 @@ func TestGoNumericTraits(t *testing.T) {
 		if !matches(condition{Kind: "attribute", Attribute: "age", Operator: "gte", Value: "18"}, "flag", EvaluationContext{Attributes: map[string]any{"age": v}}, nil, 0) {
 			t.Fatalf("failed numeric trait %T", v)
 		}
+		if !exactTraitEqual(v, float64(20)) {
+			t.Fatalf("failed exact numeric trait %T", v)
+		}
+	}
+	for _, v := range []any{int64(1<<53 + 1), uint64(1<<53 + 1)} {
+		if exactTraitEqual(v, float64(1<<53)) {
+			t.Fatalf("rounded numeric trait %T matched another ID", v)
+		}
+	}
+	if exactTraitEqual(json.Number("1"), "1") {
+		t.Fatal("a JSON number matched a string cohort")
 	}
 	if equal(math.NaN(), math.NaN()) || equal(math.Inf(1), "+Inf") {
 		t.Fatal("nonfinite values must not compare equal")

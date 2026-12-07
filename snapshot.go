@@ -144,6 +144,15 @@ func normalizeCondition(v any, depth int) bool {
 			if !ok {
 				return false
 			}
+			if exact, present := m["exactValues"]; present {
+				if str(m["operator"]) != "in" || len(vs) != 0 {
+					return false
+				}
+				vs, ok = exact.([]any)
+				if !ok || len(vs) == 0 {
+					return false
+				}
+			}
 			for _, v := range vs {
 				if !trait(v) {
 					return false
