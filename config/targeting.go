@@ -1,8 +1,11 @@
 package config
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
+
+	"github.com/alasti-company/shipd-go/internal/traits"
 )
 
 // TraitDefinition declares an evaluation input used by this flag. Required is an
@@ -32,7 +35,8 @@ type Rule struct {
 
 // Condition is a serializable targeting expression. Groups support and/or.
 // Value is required for comparisons; use a slice for in and not_in.
-// ExactValues is used with in and an empty Value slice for type-exact membership.
+// ExactValues is a non-empty list used with in and an empty Value slice.
+// Use strings for IDs outside the JavaScript safe integer range.
 type Condition struct {
 	Kind        string      `json:"kind"`
 	Attribute   string      `json:"attribute,omitempty"`
@@ -44,6 +48,27 @@ type Condition struct {
 	SegmentID   string      `json:"segmentId,omitempty"`
 	Op          string      `json:"op,omitempty"`
 	Conditions  []Condition `json:"conditions,omitempty"`
+}
+
+func (c Condition) MarshalJSON() ([]byte, error) {
+	if c.ExactValues != nil {
+		if len(c.ExactValues) == 0 {
+			return nil, fmt.Errorf("exact membership requires at least one exact value")
+		}
+		for _, value := range c.ExactValues {
+			raw, err := json.Marshal(value)
+			if err != nil {
+				return nil, err
+			}
+			if raw[0] == '-' || (raw[0] >= '0' && raw[0] <= '9') {
+				if _, valid := traits.ExactJSONNumber(json.Number(raw)); !valid {
+					return nil, fmt.Errorf("numeric exact values must be within the JavaScript safe integer range; use strings for larger IDs")
+				}
+			}
+		}
+	}
+	type wireCondition Condition
+	return json.Marshal(wireCondition(c))
 }
 
 // Serve is a typed value, disabled state, or sticky weighted split.

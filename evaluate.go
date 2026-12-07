@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf16"
+
+	"github.com/alasti-company/shipd-go/internal/traits"
 )
 
 // bucket deliberately hashes UTF-16 code units to match the TypeScript SDK,
@@ -74,6 +76,8 @@ func number(v any) (float64, bool) {
 			return 0, false
 		}
 		return jsNumber(s)
+	case json.Number:
+		return number(string(x))
 	default:
 		if v != nil {
 			r := reflect.ValueOf(v)
@@ -91,6 +95,9 @@ func number(v any) (float64, bool) {
 	}
 }
 func boolean(v any) (bool, bool) {
+	if n, ok := v.(json.Number); ok {
+		v = string(n)
+	}
 	switch x := v.(type) {
 	case bool:
 		return x, true
@@ -152,6 +159,10 @@ func exactTraitEqual(actual, candidate any) bool {
 	case bool:
 		return value.Kind() == reflect.Bool && value.Bool() == expected
 	case float64:
+		if token, ok := actual.(json.Number); ok {
+			actualNumber, valid := traits.ExactJSONNumber(token)
+			return valid && actualNumber == expected
+		}
 		switch value.Kind() {
 		case reflect.Float32, reflect.Float64:
 			return value.Float() == expected

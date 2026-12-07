@@ -8,6 +8,16 @@ if (SDK_PACKAGE_VERSION !== "0.6.0")
 const { snapshot, cases: shared } = JSON.parse(
   readFileSync(new URL("../testdata/evaluation.json", import.meta.url)),
 );
+// The pinned SDK predates exact membership. Keep its oracle on conditions it understands.
+const usesExactMembership = (condition) =>
+  condition.exactValues !== undefined || condition.conditions?.some(usesExactMembership);
+const unsupportedFlags = new Set();
+for (const [key, flag] of Object.entries(snapshot.flags)) {
+  if (flag.rules.some((rule) => rule.conditions?.some(usesExactMembership))) {
+    unsupportedFlags.add(key);
+    delete snapshot.flags[key];
+  }
+}
 const client = createClient({
   sdkKey: "parity-test",
   events: false,
@@ -28,7 +38,7 @@ const methods = {
   json: "getJson",
 };
 const cases = [];
-const contexts = shared.map((c) => c.context);
+const contexts = shared.filter(({ key }) => !unsupportedFlags.has(key)).map((c) => c.context);
 for (let i = 0; i < 256; i++)
   contexts.push({
     userId: `${["user", "用户", "😀", "𝒜"][i % 4]}-${i}`,

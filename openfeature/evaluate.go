@@ -101,7 +101,7 @@ func mapContext(flat of.FlattenedContext) (shipd.EvaluationContext, error) {
 		case "userId":
 			return ctx, fmt.Errorf("use targetingKey for the user identity")
 		default:
-			attribute, ok := traits.NormalizeScalar(value)
+			attribute, ok := traits.EvaluationScalar(value)
 			if !ok {
 				return ctx, fmt.Errorf("context attribute %q must be a finite scalar or null", key)
 			}

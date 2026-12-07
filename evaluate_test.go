@@ -89,6 +89,24 @@ func TestSnapshotRejectsUnsupportedSchema(t *testing.T) {
 		t.Fatalf("want wrapped ErrUnsupportedSchema with version, got %v", err)
 	}
 }
+
+func TestSnapshotExactNumbersStayInSafeRange(t *testing.T) {
+	for _, tc := range []struct {
+		membership string
+		valid      bool
+	}{
+		{`"value":[],"exactValues":[9007199254740993]`, false},
+		{`"value":[],"exactValues":[-9.007199254740993e15]`, false},
+		{`"value":[],"exactValues":[9007199254740991,0.5]`, true},
+		{`"value":[9007199254740993]`, true},
+	} {
+		raw := strings.Replace(wire(1, true), `"rules":[]`,
+			`"rules":[{"conditions":[{"kind":"attribute","attribute":"accountId","operator":"in",`+tc.membership+`}],"serve":{"kind":"boolean","value":true}}]`, 1)
+		if _, err := parseSnapshot([]byte(raw)); (err == nil) != tc.valid {
+			t.Errorf("parseSnapshot(%s) = %v, want valid=%v", tc.membership, err, tc.valid)
+		}
+	}
+}
 func TestLegacyAndDefaultNormalization(t *testing.T) {
 	data := strings.Replace(wire(1, true), `"default":false,`, "", 1)
 	s, err := parseSnapshot([]byte(data))
@@ -123,6 +141,9 @@ func TestGoNumericTraits(t *testing.T) {
 	}
 	if exactTraitEqual(json.Number("1"), "1") {
 		t.Fatal("a JSON number matched a string cohort")
+	}
+	if !exactTraitEqual(json.Number("1.0"), float64(1)) {
+		t.Fatal("a JSON number did not match a numeric cohort")
 	}
 	if equal(math.NaN(), math.NaN()) || equal(math.Inf(1), "+Inf") {
 		t.Fatal("nonfinite values must not compare equal")

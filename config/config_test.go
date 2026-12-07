@@ -102,6 +102,40 @@ func TestValidation(t *testing.T) {
 	}
 }
 
+func TestExactMembershipConfigValidation(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		list  []any
+		exact []any
+		valid bool
+	}{
+		{"legacy list", []any{1}, nil, true},
+		{"empty exact list", []any{1}, []any{}, false},
+		{"safe number and typed strings", []any{}, []any{int64(1<<53 - 1), 0.5, "9007199254740993", false}, true},
+		{"unsafe signed ID", []any{}, []any{int64(1<<53 + 1)}, false},
+		{"unsafe unsigned ID", []any{}, []any{uint64(1<<53 + 1)}, false},
+		{"unsafe JSON number", []any{}, []any{json.Number("-9007199254740993")}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c := ShipdConfig{
+				"cohort": {Type: "boolean", Default: false, Targeting: &Targeting{
+					Enabled: true, Fallthrough: Serve{Kind: "boolean", Value: false},
+					Rules: []Rule{{
+						ID: "cohort", Serve: Serve{Kind: "boolean", Value: true},
+						Conditions: []Condition{{
+							Kind: "attribute", Attribute: "accountId", Operator: "in",
+							Value: tc.list, ExactValues: tc.exact,
+						}},
+					}},
+				}},
+			}
+			if err := c.Validate(); (err == nil) != tc.valid {
+				t.Fatalf("Validate() = %v, want valid=%v", err, tc.valid)
+			}
+		})
+	}
+}
+
 func TestEmptyConfig(t *testing.T) {
 	for _, Config := range []ShipdConfig{nil, {}} {
 		data, err := json.Marshal(Config)
