@@ -1,0 +1,26 @@
+openfeature/provider_test.go
+  s_b8c2fdb84e20b3::t_c8218698b7a84e 248-254
+PARITY.md
+  s_b8c2fdb84e20b3::t_c3dee8114e7752 73
+scripts/generate-parity.mjs
+  s_b8c2fdb84e20b3::t_c3dee8114e7752 25-29
+  s_b8c2fdb84e20b3::t_c8218698b7a84e 12-23,53
+internal/traits/scalar.go
+  s_b8c2fdb84e20b3::t_c8218698b7a84e 15-19,21,26-28,45-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "50bd505953250f90c1e8615a1c03782947328f5b",
+  "prompts": {},
+  "sessions": {
+    "s_b8c2fdb84e20b3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fe7-913f-7340-97c3-66bdb6b4ac3b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kourosh Alasti <coding@kouroshalasti.com>"
+    }
+  }
+}
