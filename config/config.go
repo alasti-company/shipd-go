@@ -22,6 +22,15 @@ type FlagDefinition struct {
 	Deprecated  bool                       `json:"-"`
 	// Disabled preserves an intentionally disabled environment fallthrough on pull.
 	Disabled bool `json:"disabled,omitempty"`
+	// Parent nests this flag under another flag declared in the same config. The
+	// flag's key must be the parent's key, a colon, and a name without a colon:
+	// "new-checkout:payment-methods". Flags nest at most 8 levels deep.
+	Parent string `json:"parent,omitempty"`
+	// ParentMatrix maps a parent value to the value this flag serves when a
+	// context does not pass the parent, or when this flag is off. Keys are "true"
+	// and "false" for a boolean parent, or the parent's variants. Number and JSON
+	// parents take no matrix. Values must match this flag's type.
+	ParentMatrix map[string]any `json:"parentMatrix,omitempty"`
 }
 
 // ShipdConfig maps flag keys to their definitions. Declare it with a Go composite
@@ -143,6 +152,9 @@ func (c ShipdConfig) normalized() (map[string]map[string]any, error) {
 			f["lifecycle"] = "deprecated"
 		}
 		flags[key] = f
+	}
+	if err := validateNesting(flags); err != nil {
+		return nil, err
 	}
 	return flags, nil
 }

@@ -16,6 +16,7 @@ covered below, rather than proving equivalence for every possible input.
 | Local rules, disabled defaults, first match, fallthrough | `Evaluate` and typed getters |
 | Attribute operators and coercion, dates, groups, audiences | Local evaluator and shared evaluation fixtures |
 | Percentage and weighted rollouts, custom bucket attribute/seed | UTF-16 FNV-1a bucketing, including Unicode identities |
+| Nested flags: parent funnel, `parentMatrix`, cycle and depth guards | Local evaluator; `Parent` and `ParentMatrix` in `config` |
 | Typed definitions, traits, targeting, validation | `config` package and CLI-generated Go accessors |
 | `defaults`, `bootstrap` | `Defaults`, validated snapshot JSON in `Bootstrap` |
 | Default context merged under per-call context | `Context`; `UserIDPresent` distinguishes empty from absent |
@@ -95,5 +96,19 @@ go test -race ./...
 The generator checks `SDK_PACKAGE_VERSION` before writing the fixture. npm's
 published tarball integrity for this baseline is
 `sha512-yYqMnUN6kfTQecUR6pJW6UJSuaK0ajNcktJVEsCivItZNP4BT2g8UYjrDrU3EZsPyiVc3KmUGAq0S1x4cTWF/w==`.
+Nested flag cases come from the `@shipd/core` evaluator in
+`alasti-company/useshipd.com`, which the pinned npm release predates. The
+`testdata/nested-flags.json` fixture covers every flag in its snapshot against
+11 contexts, plus wire validation of malformed parents. Flag prerequisites (the
+**Flag is on** condition) are not supported in Go, so the fixture leaves them out.
+To regenerate it with Node.js 23.6 or later:
+
+```sh
+core_dir=$(mktemp -d)
+git -C /path/to/useshipd.com archive origin/main packages/core/src | tar -x -C "$core_dir"
+SHIPD_CORE_SRC="$core_dir/packages/core/src" node scripts/generate-nested-flags.mjs
+go test -race ./...
+```
+
 When npm latest changes, review its public options, implementation, protocol and
 config changes, then update the pinned baseline and regenerate the oracle.

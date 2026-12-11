@@ -96,6 +96,35 @@ Flag definitions and trait contracts update project-wide immediately. Pull reads
 published targeting and replaces comments and helper code in the config file;
 review the generated diff before committing.
 
+## Nested flags
+
+A nested flag is evaluated only for contexts that pass its parent. Declare it as
+its own entry: set `Parent` to the parent's key, and use the parent's key, a
+colon, and a name as the entry's key. The name cannot contain a colon.
+
+```go
+var Config = config.ShipdConfig{
+    "new-checkout": {Type: "boolean", Default: false},
+    "new-checkout:payment-methods": {
+        Parent:       "new-checkout",
+        Type:         "variant",
+        Variants:     []string{"new", "old"},
+        Default:      "new",
+        ParentMatrix: map[string]any{"false": "old", "true": "new"},
+    },
+}
+```
+
+`ParentMatrix` sets the value the nested flag serves when a context does not pass
+the parent, or when the nested flag is off. Its keys are `"true"` and `"false"`
+for a boolean parent, or the parent's variants. Its values must match the nested
+flag's type. Number and JSON parents take no matrix. Without an entry for the
+parent's value, the nested flag serves its default.
+
+`Config.Validate()` checks that the parent is declared in the same config, that
+the key matches the parent, that flags nest at most 8 levels below a top-level
+flag, and that the matrix fits both flags.
+
 See the [Go configuration reference](https://docs.useshipd.com/reference/config#go-shipdconfig),
 [complete targeting examples](https://docs.useshipd.com/reference/config#targeting-in-code),
 and [sync conflict guide](https://docs.useshipd.com/config-as-code/conflicts).
