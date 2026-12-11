@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/alasti-company/shipd-go/compare/v0.5.0...v0.6.0) (2026-12-11)
+
+
+### Features
+
+* support nested flags in the Go SDK and config ([#11](https://github.com/alasti-company/shipd-go/issues/11)) ([a444ead](https://github.com/alasti-company/shipd-go/commit/a444ead8a1e0112e43ef3c9af09bbd092679ae48))
+
 ## [0.5.0](https://github.com/alasti-company/shipd-go/compare/v0.4.0...v0.5.0) (2026-12-07)
 
 
