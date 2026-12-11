@@ -1,0 +1,2190 @@
+{
+  "snapshot": {
+    "schemaVersion": 1,
+    "projectId": "project",
+    "environmentId": "env",
+    "environmentKey": "dev",
+    "version": 7,
+    "generatedAt": "1970-01-01T00:00:00.000Z",
+    "flags": {
+      "checkout": {
+        "key": "checkout",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": false,
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "boolean",
+              "value": true
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": false
+        },
+        "version": 1
+      },
+      "checkout:express": {
+        "key": "checkout:express",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": false,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout"
+        }
+      },
+      "checkout:express-default-on": {
+        "key": "checkout:express-default-on",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout"
+        }
+      },
+      "checkout:payment-methods": {
+        "key": "checkout:payment-methods",
+        "type": "variant",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": "new",
+        "variants": [
+          "new",
+          "old"
+        ],
+        "rules": [
+          {
+            "id": "beta",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "beta",
+                "operator": "eq",
+                "value": true
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "new"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "old"
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout",
+          "matrix": {
+            "false": "old",
+            "true": "new"
+          }
+        }
+      },
+      "checkout:payment-methods-off": {
+        "key": "checkout:payment-methods-off",
+        "type": "variant",
+        "enabled": false,
+        "clientAvailable": false,
+        "default": "new",
+        "variants": [
+          "new",
+          "old"
+        ],
+        "rules": [
+          {
+            "id": "beta",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "beta",
+                "operator": "eq",
+                "value": true
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "new"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "old"
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout",
+          "matrix": {
+            "false": "old",
+            "true": "new"
+          }
+        }
+      },
+      "checkout:payment-methods:apple-pay": {
+        "key": "checkout:payment-methods:apple-pay",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": false,
+        "rules": [
+          {
+            "id": "beta",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "beta",
+                "operator": "eq",
+                "value": true
+              }
+            ],
+            "serve": {
+              "kind": "boolean",
+              "value": true
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": false
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout:payment-methods",
+          "matrix": {
+            "new": true,
+            "old": false
+          }
+        }
+      },
+      "checkout:payment-methods:apple-pay:wallet": {
+        "key": "checkout:payment-methods:apple-pay:wallet",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "checkout:payment-methods:apple-pay"
+        }
+      },
+      "deep0": {
+        "key": "deep0",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1
+      },
+      "deep1": {
+        "key": "deep1",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep0"
+        }
+      },
+      "deep10": {
+        "key": "deep10",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep9"
+        }
+      },
+      "deep11": {
+        "key": "deep11",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep10"
+        }
+      },
+      "deep12": {
+        "key": "deep12",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep11"
+        }
+      },
+      "deep13": {
+        "key": "deep13",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep12"
+        }
+      },
+      "deep14": {
+        "key": "deep14",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep13"
+        }
+      },
+      "deep15": {
+        "key": "deep15",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep14"
+        }
+      },
+      "deep16": {
+        "key": "deep16",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep15"
+        }
+      },
+      "deep17": {
+        "key": "deep17",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep16"
+        }
+      },
+      "deep18": {
+        "key": "deep18",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep17"
+        }
+      },
+      "deep19": {
+        "key": "deep19",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep18"
+        }
+      },
+      "deep2": {
+        "key": "deep2",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep1"
+        }
+      },
+      "deep20": {
+        "key": "deep20",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep19"
+        }
+      },
+      "deep21": {
+        "key": "deep21",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep20"
+        }
+      },
+      "deep22": {
+        "key": "deep22",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep21"
+        }
+      },
+      "deep23": {
+        "key": "deep23",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep22"
+        }
+      },
+      "deep24": {
+        "key": "deep24",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep23"
+        }
+      },
+      "deep25": {
+        "key": "deep25",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep24"
+        }
+      },
+      "deep26": {
+        "key": "deep26",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep25"
+        }
+      },
+      "deep27": {
+        "key": "deep27",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep26"
+        }
+      },
+      "deep28": {
+        "key": "deep28",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep27"
+        }
+      },
+      "deep29": {
+        "key": "deep29",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep28"
+        }
+      },
+      "deep3": {
+        "key": "deep3",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep2"
+        }
+      },
+      "deep30": {
+        "key": "deep30",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep29"
+        }
+      },
+      "deep31": {
+        "key": "deep31",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep30"
+        }
+      },
+      "deep32": {
+        "key": "deep32",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep31"
+        }
+      },
+      "deep33": {
+        "key": "deep33",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep32"
+        }
+      },
+      "deep34": {
+        "key": "deep34",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep33"
+        }
+      },
+      "deep35": {
+        "key": "deep35",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep34"
+        }
+      },
+      "deep36": {
+        "key": "deep36",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep35"
+        }
+      },
+      "deep37": {
+        "key": "deep37",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep36"
+        }
+      },
+      "deep38": {
+        "key": "deep38",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep37"
+        }
+      },
+      "deep39": {
+        "key": "deep39",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep38"
+        }
+      },
+      "deep4": {
+        "key": "deep4",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep3"
+        }
+      },
+      "deep5": {
+        "key": "deep5",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep4"
+        }
+      },
+      "deep6": {
+        "key": "deep6",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep5"
+        }
+      },
+      "deep7": {
+        "key": "deep7",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep6"
+        }
+      },
+      "deep8": {
+        "key": "deep8",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep7"
+        }
+      },
+      "deep9": {
+        "key": "deep9",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "deep8"
+        }
+      },
+      "gone:child": {
+        "key": "gone:child",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "gone",
+          "matrix": {
+            "false": false,
+            "true": true
+          }
+        }
+      },
+      "loop-a": {
+        "key": "loop-a",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "loop-b",
+          "matrix": {
+            "true": true
+          }
+        }
+      },
+      "loop-b": {
+        "key": "loop-b",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "loop-a",
+          "matrix": {
+            "false": true
+          }
+        }
+      },
+      "off-checkout": {
+        "key": "off-checkout",
+        "type": "boolean",
+        "enabled": false,
+        "clientAvailable": false,
+        "default": false,
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "boolean",
+              "value": true
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": false
+        },
+        "version": 1
+      },
+      "off-checkout-on": {
+        "key": "off-checkout-on",
+        "type": "boolean",
+        "enabled": false,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "boolean",
+              "value": true
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": false
+        },
+        "version": 1
+      },
+      "off-checkout-on:payment-methods": {
+        "key": "off-checkout-on:payment-methods",
+        "type": "variant",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": "new",
+        "variants": [
+          "new",
+          "old"
+        ],
+        "rules": [
+          {
+            "id": "beta",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "beta",
+                "operator": "eq",
+                "value": true
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "new"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "old"
+        },
+        "version": 1,
+        "parent": {
+          "key": "off-checkout-on",
+          "matrix": {
+            "false": "old",
+            "true": "new"
+          }
+        }
+      },
+      "off-checkout:payment-methods": {
+        "key": "off-checkout:payment-methods",
+        "type": "variant",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": "new",
+        "variants": [
+          "new",
+          "old"
+        ],
+        "rules": [
+          {
+            "id": "beta",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "beta",
+                "operator": "eq",
+                "value": true
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "new"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "old"
+        },
+        "version": 1,
+        "parent": {
+          "key": "off-checkout",
+          "matrix": {
+            "false": "old",
+            "true": "new"
+          }
+        }
+      },
+      "page-size": {
+        "key": "page-size",
+        "type": "number",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": 25,
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "number",
+              "value": 0
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "number",
+          "value": 25
+        },
+        "version": 1
+      },
+      "page-size:infinite": {
+        "key": "page-size:infinite",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "page-size"
+        }
+      },
+      "rollout": {
+        "key": "rollout",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "weighted",
+          "variations": [
+            {
+              "weight": 50,
+              "serve": {
+                "kind": "boolean",
+                "value": true
+              }
+            },
+            {
+              "weight": 50,
+              "serve": {
+                "kind": "boolean",
+                "value": false
+              }
+            }
+          ]
+        },
+        "version": 1
+      },
+      "rollout:child": {
+        "key": "rollout:child",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "rollout",
+          "matrix": {
+            "false": false,
+            "true": true
+          }
+        }
+      },
+      "search": {
+        "key": "search",
+        "type": "variant",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": "control",
+        "variants": [
+          "control",
+          "semantic"
+        ],
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "semantic"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "control"
+        },
+        "version": 1
+      },
+      "search-off": {
+        "key": "search-off",
+        "type": "variant",
+        "enabled": false,
+        "clientAvailable": false,
+        "default": "control",
+        "variants": [
+          "control",
+          "semantic"
+        ],
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "variant",
+              "value": "semantic"
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "variant",
+          "value": "control"
+        },
+        "version": 1
+      },
+      "search-off:limit": {
+        "key": "search-off:limit",
+        "type": "number",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": 1,
+        "rules": [],
+        "fallthrough": {
+          "kind": "number",
+          "value": 10
+        },
+        "version": 1,
+        "parent": {
+          "key": "search-off",
+          "matrix": {
+            "control": 10,
+            "semantic": 50
+          }
+        }
+      },
+      "search-weighted": {
+        "key": "search-weighted",
+        "type": "variant",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": "semantic",
+        "variants": [
+          "control",
+          "semantic"
+        ],
+        "rules": [],
+        "fallthrough": {
+          "kind": "weighted",
+          "variations": [
+            {
+              "weight": 50,
+              "serve": {
+                "kind": "variant",
+                "value": "control"
+              }
+            },
+            {
+              "weight": 50,
+              "serve": {
+                "kind": "variant",
+                "value": "semantic"
+              }
+            }
+          ]
+        },
+        "version": 1
+      },
+      "search-weighted:limit": {
+        "key": "search-weighted:limit",
+        "type": "number",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": 1,
+        "rules": [],
+        "fallthrough": {
+          "kind": "number",
+          "value": 10
+        },
+        "version": 1,
+        "parent": {
+          "key": "search-weighted",
+          "matrix": {
+            "control": 10,
+            "semantic": 50
+          }
+        }
+      },
+      "search:limit": {
+        "key": "search:limit",
+        "type": "number",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": 1,
+        "rules": [],
+        "fallthrough": {
+          "kind": "number",
+          "value": 10
+        },
+        "version": 1,
+        "parent": {
+          "key": "search",
+          "matrix": {
+            "control": 10,
+            "semantic": 50
+          }
+        }
+      },
+      "search:limit-off": {
+        "key": "search:limit-off",
+        "type": "number",
+        "enabled": false,
+        "clientAvailable": false,
+        "default": 1,
+        "rules": [],
+        "fallthrough": {
+          "kind": "number",
+          "value": 10
+        },
+        "version": 1,
+        "parent": {
+          "key": "search",
+          "matrix": {
+            "control": 10,
+            "semantic": 50
+          }
+        }
+      },
+      "search:semantic-only": {
+        "key": "search:semantic-only",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "search",
+          "matrix": {
+            "control": false
+          }
+        }
+      },
+      "self": {
+        "key": "self",
+        "type": "boolean",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": true,
+        "rules": [],
+        "fallthrough": {
+          "kind": "boolean",
+          "value": true
+        },
+        "version": 1,
+        "parent": {
+          "key": "self",
+          "matrix": {
+            "false": true,
+            "true": true
+          }
+        }
+      },
+      "theme": {
+        "key": "theme",
+        "type": "json",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": {
+          "dark": false
+        },
+        "rules": [],
+        "fallthrough": {
+          "kind": "json",
+          "value": {
+            "dark": false
+          }
+        },
+        "version": 1
+      },
+      "theme:accent": {
+        "key": "theme:accent",
+        "type": "json",
+        "enabled": true,
+        "clientAvailable": false,
+        "default": {
+          "color": "blue"
+        },
+        "rules": [
+          {
+            "id": "us",
+            "conditions": [
+              {
+                "kind": "attribute",
+                "attribute": "country",
+                "operator": "eq",
+                "value": "US"
+              }
+            ],
+            "serve": {
+              "kind": "json",
+              "value": {
+                "color": "red"
+              }
+            }
+          }
+        ],
+        "fallthrough": {
+          "kind": "json",
+          "value": null
+        },
+        "version": 1,
+        "parent": {
+          "key": "theme"
+        }
+      }
+    }
+  },
+  "cases": [
+    {"name":"checkout us","key":"checkout","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"rule_match","ruleId":"us"}},
+    {"name":"checkout ca","key":"checkout","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout us-beta","key":"checkout","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"rule_match","ruleId":"us"}},
+    {"name":"checkout ca-beta","key":"checkout","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout anonymous","key":"checkout","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"rule_match","ruleId":"us"}},
+    {"name":"checkout user-3","key":"checkout","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout user-4","key":"checkout","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout user-5","key":"checkout","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout user-6","key":"checkout","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout user-7","key":"checkout","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout user-8","key":"checkout","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout:express us","key":"checkout:express","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express ca","key":"checkout:express","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express us-beta","key":"checkout:express","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express ca-beta","key":"checkout:express","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express anonymous","key":"checkout:express","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express user-3","key":"checkout:express","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express user-4","key":"checkout:express","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express user-5","key":"checkout:express","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express user-6","key":"checkout:express","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express user-7","key":"checkout:express","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express user-8","key":"checkout:express","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on us","key":"checkout:express-default-on","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express-default-on ca","key":"checkout:express-default-on","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on us-beta","key":"checkout:express-default-on","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express-default-on ca-beta","key":"checkout:express-default-on","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on anonymous","key":"checkout:express-default-on","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:express-default-on user-3","key":"checkout:express-default-on","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on user-4","key":"checkout:express-default-on","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on user-5","key":"checkout:express-default-on","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on user-6","key":"checkout:express-default-on","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on user-7","key":"checkout:express-default-on","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:express-default-on user-8","key":"checkout:express-default-on","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods us","key":"checkout:payment-methods","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"fallthrough"}},
+    {"name":"checkout:payment-methods ca","key":"checkout:payment-methods","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods us-beta","key":"checkout:payment-methods","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"rule_match","ruleId":"beta"}},
+    {"name":"checkout:payment-methods ca-beta","key":"checkout:payment-methods","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods anonymous","key":"checkout:payment-methods","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"fallthrough"}},
+    {"name":"checkout:payment-methods user-3","key":"checkout:payment-methods","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods user-4","key":"checkout:payment-methods","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods user-5","key":"checkout:payment-methods","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods user-6","key":"checkout:payment-methods","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods user-7","key":"checkout:payment-methods","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods user-8","key":"checkout:payment-methods","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off us","key":"checkout:payment-methods-off","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off ca","key":"checkout:payment-methods-off","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off us-beta","key":"checkout:payment-methods-off","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off ca-beta","key":"checkout:payment-methods-off","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off anonymous","key":"checkout:payment-methods-off","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-3","key":"checkout:payment-methods-off","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-4","key":"checkout:payment-methods-off","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-5","key":"checkout:payment-methods-off","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-6","key":"checkout:payment-methods-off","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-7","key":"checkout:payment-methods-off","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods-off user-8","key":"checkout:payment-methods-off","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay us","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout:payment-methods:apple-pay ca","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay us-beta","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"rule_match","ruleId":"beta"}},
+    {"name":"checkout:payment-methods:apple-pay ca-beta","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay anonymous","key":"checkout:payment-methods:apple-pay","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"checkout:payment-methods:apple-pay user-3","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay user-4","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay user-5","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay user-6","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay user-7","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay user-8","key":"checkout:payment-methods:apple-pay","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet us","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet ca","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet us-beta","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet ca-beta","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet anonymous","key":"checkout:payment-methods:apple-pay:wallet","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-3","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-4","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-5","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-6","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-7","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"checkout:payment-methods:apple-pay:wallet user-8","key":"checkout:payment-methods:apple-pay:wallet","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep0 us","key":"deep0","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 ca","key":"deep0","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 us-beta","key":"deep0","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 ca-beta","key":"deep0","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 anonymous","key":"deep0","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-3","key":"deep0","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-4","key":"deep0","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-5","key":"deep0","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-6","key":"deep0","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-7","key":"deep0","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep0 user-8","key":"deep0","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 us","key":"deep1","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 ca","key":"deep1","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 us-beta","key":"deep1","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 ca-beta","key":"deep1","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 anonymous","key":"deep1","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-3","key":"deep1","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-4","key":"deep1","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-5","key":"deep1","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-6","key":"deep1","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-7","key":"deep1","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep1 user-8","key":"deep1","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 us","key":"deep10","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 ca","key":"deep10","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 us-beta","key":"deep10","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 ca-beta","key":"deep10","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 anonymous","key":"deep10","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-3","key":"deep10","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-4","key":"deep10","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-5","key":"deep10","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-6","key":"deep10","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-7","key":"deep10","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep10 user-8","key":"deep10","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 us","key":"deep11","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 ca","key":"deep11","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 us-beta","key":"deep11","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 ca-beta","key":"deep11","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 anonymous","key":"deep11","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-3","key":"deep11","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-4","key":"deep11","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-5","key":"deep11","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-6","key":"deep11","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-7","key":"deep11","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep11 user-8","key":"deep11","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 us","key":"deep12","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 ca","key":"deep12","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 us-beta","key":"deep12","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 ca-beta","key":"deep12","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 anonymous","key":"deep12","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-3","key":"deep12","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-4","key":"deep12","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-5","key":"deep12","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-6","key":"deep12","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-7","key":"deep12","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep12 user-8","key":"deep12","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 us","key":"deep13","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 ca","key":"deep13","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 us-beta","key":"deep13","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 ca-beta","key":"deep13","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 anonymous","key":"deep13","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-3","key":"deep13","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-4","key":"deep13","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-5","key":"deep13","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-6","key":"deep13","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-7","key":"deep13","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep13 user-8","key":"deep13","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 us","key":"deep14","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 ca","key":"deep14","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 us-beta","key":"deep14","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 ca-beta","key":"deep14","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 anonymous","key":"deep14","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-3","key":"deep14","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-4","key":"deep14","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-5","key":"deep14","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-6","key":"deep14","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-7","key":"deep14","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep14 user-8","key":"deep14","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 us","key":"deep15","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 ca","key":"deep15","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 us-beta","key":"deep15","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 ca-beta","key":"deep15","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 anonymous","key":"deep15","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-3","key":"deep15","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-4","key":"deep15","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-5","key":"deep15","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-6","key":"deep15","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-7","key":"deep15","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep15 user-8","key":"deep15","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 us","key":"deep16","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 ca","key":"deep16","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 us-beta","key":"deep16","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 ca-beta","key":"deep16","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 anonymous","key":"deep16","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-3","key":"deep16","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-4","key":"deep16","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-5","key":"deep16","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-6","key":"deep16","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-7","key":"deep16","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep16 user-8","key":"deep16","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 us","key":"deep17","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 ca","key":"deep17","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 us-beta","key":"deep17","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 ca-beta","key":"deep17","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 anonymous","key":"deep17","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-3","key":"deep17","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-4","key":"deep17","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-5","key":"deep17","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-6","key":"deep17","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-7","key":"deep17","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep17 user-8","key":"deep17","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 us","key":"deep18","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 ca","key":"deep18","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 us-beta","key":"deep18","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 ca-beta","key":"deep18","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 anonymous","key":"deep18","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-3","key":"deep18","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-4","key":"deep18","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-5","key":"deep18","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-6","key":"deep18","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-7","key":"deep18","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep18 user-8","key":"deep18","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 us","key":"deep19","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 ca","key":"deep19","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 us-beta","key":"deep19","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 ca-beta","key":"deep19","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 anonymous","key":"deep19","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-3","key":"deep19","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-4","key":"deep19","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-5","key":"deep19","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-6","key":"deep19","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-7","key":"deep19","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep19 user-8","key":"deep19","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 us","key":"deep2","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 ca","key":"deep2","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 us-beta","key":"deep2","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 ca-beta","key":"deep2","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 anonymous","key":"deep2","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-3","key":"deep2","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-4","key":"deep2","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-5","key":"deep2","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-6","key":"deep2","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-7","key":"deep2","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep2 user-8","key":"deep2","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 us","key":"deep20","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 ca","key":"deep20","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 us-beta","key":"deep20","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 ca-beta","key":"deep20","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 anonymous","key":"deep20","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-3","key":"deep20","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-4","key":"deep20","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-5","key":"deep20","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-6","key":"deep20","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-7","key":"deep20","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep20 user-8","key":"deep20","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 us","key":"deep21","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 ca","key":"deep21","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 us-beta","key":"deep21","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 ca-beta","key":"deep21","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 anonymous","key":"deep21","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-3","key":"deep21","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-4","key":"deep21","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-5","key":"deep21","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-6","key":"deep21","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-7","key":"deep21","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep21 user-8","key":"deep21","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 us","key":"deep22","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 ca","key":"deep22","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 us-beta","key":"deep22","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 ca-beta","key":"deep22","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 anonymous","key":"deep22","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-3","key":"deep22","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-4","key":"deep22","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-5","key":"deep22","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-6","key":"deep22","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-7","key":"deep22","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep22 user-8","key":"deep22","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 us","key":"deep23","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 ca","key":"deep23","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 us-beta","key":"deep23","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 ca-beta","key":"deep23","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 anonymous","key":"deep23","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-3","key":"deep23","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-4","key":"deep23","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-5","key":"deep23","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-6","key":"deep23","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-7","key":"deep23","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep23 user-8","key":"deep23","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 us","key":"deep24","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 ca","key":"deep24","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 us-beta","key":"deep24","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 ca-beta","key":"deep24","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 anonymous","key":"deep24","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-3","key":"deep24","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-4","key":"deep24","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-5","key":"deep24","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-6","key":"deep24","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-7","key":"deep24","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep24 user-8","key":"deep24","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 us","key":"deep25","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 ca","key":"deep25","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 us-beta","key":"deep25","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 ca-beta","key":"deep25","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 anonymous","key":"deep25","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-3","key":"deep25","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-4","key":"deep25","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-5","key":"deep25","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-6","key":"deep25","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-7","key":"deep25","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep25 user-8","key":"deep25","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 us","key":"deep26","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 ca","key":"deep26","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 us-beta","key":"deep26","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 ca-beta","key":"deep26","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 anonymous","key":"deep26","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-3","key":"deep26","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-4","key":"deep26","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-5","key":"deep26","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-6","key":"deep26","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-7","key":"deep26","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep26 user-8","key":"deep26","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 us","key":"deep27","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 ca","key":"deep27","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 us-beta","key":"deep27","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 ca-beta","key":"deep27","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 anonymous","key":"deep27","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-3","key":"deep27","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-4","key":"deep27","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-5","key":"deep27","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-6","key":"deep27","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-7","key":"deep27","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep27 user-8","key":"deep27","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 us","key":"deep28","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 ca","key":"deep28","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 us-beta","key":"deep28","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 ca-beta","key":"deep28","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 anonymous","key":"deep28","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-3","key":"deep28","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-4","key":"deep28","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-5","key":"deep28","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-6","key":"deep28","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-7","key":"deep28","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep28 user-8","key":"deep28","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 us","key":"deep29","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 ca","key":"deep29","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 us-beta","key":"deep29","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 ca-beta","key":"deep29","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 anonymous","key":"deep29","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-3","key":"deep29","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-4","key":"deep29","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-5","key":"deep29","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-6","key":"deep29","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-7","key":"deep29","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep29 user-8","key":"deep29","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 us","key":"deep3","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 ca","key":"deep3","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 us-beta","key":"deep3","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 ca-beta","key":"deep3","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 anonymous","key":"deep3","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-3","key":"deep3","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-4","key":"deep3","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-5","key":"deep3","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-6","key":"deep3","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-7","key":"deep3","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep3 user-8","key":"deep3","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 us","key":"deep30","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 ca","key":"deep30","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 us-beta","key":"deep30","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 ca-beta","key":"deep30","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 anonymous","key":"deep30","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-3","key":"deep30","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-4","key":"deep30","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-5","key":"deep30","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-6","key":"deep30","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-7","key":"deep30","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep30 user-8","key":"deep30","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 us","key":"deep31","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 ca","key":"deep31","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 us-beta","key":"deep31","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 ca-beta","key":"deep31","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 anonymous","key":"deep31","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-3","key":"deep31","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-4","key":"deep31","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-5","key":"deep31","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-6","key":"deep31","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-7","key":"deep31","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep31 user-8","key":"deep31","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 us","key":"deep32","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 ca","key":"deep32","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 us-beta","key":"deep32","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 ca-beta","key":"deep32","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 anonymous","key":"deep32","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-3","key":"deep32","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-4","key":"deep32","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-5","key":"deep32","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-6","key":"deep32","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-7","key":"deep32","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep32 user-8","key":"deep32","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep33 us","key":"deep33","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 ca","key":"deep33","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 us-beta","key":"deep33","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 ca-beta","key":"deep33","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 anonymous","key":"deep33","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-3","key":"deep33","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-4","key":"deep33","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-5","key":"deep33","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-6","key":"deep33","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-7","key":"deep33","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep33 user-8","key":"deep33","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 us","key":"deep34","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 ca","key":"deep34","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 us-beta","key":"deep34","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 ca-beta","key":"deep34","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 anonymous","key":"deep34","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-3","key":"deep34","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-4","key":"deep34","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-5","key":"deep34","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-6","key":"deep34","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-7","key":"deep34","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep34 user-8","key":"deep34","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 us","key":"deep35","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 ca","key":"deep35","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 us-beta","key":"deep35","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 ca-beta","key":"deep35","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 anonymous","key":"deep35","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-3","key":"deep35","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-4","key":"deep35","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-5","key":"deep35","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-6","key":"deep35","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-7","key":"deep35","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep35 user-8","key":"deep35","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 us","key":"deep36","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 ca","key":"deep36","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 us-beta","key":"deep36","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 ca-beta","key":"deep36","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 anonymous","key":"deep36","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-3","key":"deep36","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-4","key":"deep36","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-5","key":"deep36","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-6","key":"deep36","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-7","key":"deep36","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep36 user-8","key":"deep36","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 us","key":"deep37","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 ca","key":"deep37","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 us-beta","key":"deep37","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 ca-beta","key":"deep37","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 anonymous","key":"deep37","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-3","key":"deep37","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-4","key":"deep37","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-5","key":"deep37","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-6","key":"deep37","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-7","key":"deep37","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep37 user-8","key":"deep37","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 us","key":"deep38","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 ca","key":"deep38","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 us-beta","key":"deep38","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 ca-beta","key":"deep38","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 anonymous","key":"deep38","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-3","key":"deep38","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-4","key":"deep38","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-5","key":"deep38","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-6","key":"deep38","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-7","key":"deep38","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep38 user-8","key":"deep38","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 us","key":"deep39","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 ca","key":"deep39","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 us-beta","key":"deep39","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 ca-beta","key":"deep39","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 anonymous","key":"deep39","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-3","key":"deep39","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-4","key":"deep39","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-5","key":"deep39","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-6","key":"deep39","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-7","key":"deep39","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep39 user-8","key":"deep39","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"deep4 us","key":"deep4","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 ca","key":"deep4","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 us-beta","key":"deep4","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 ca-beta","key":"deep4","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 anonymous","key":"deep4","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-3","key":"deep4","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-4","key":"deep4","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-5","key":"deep4","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-6","key":"deep4","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-7","key":"deep4","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep4 user-8","key":"deep4","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 us","key":"deep5","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 ca","key":"deep5","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 us-beta","key":"deep5","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 ca-beta","key":"deep5","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 anonymous","key":"deep5","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-3","key":"deep5","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-4","key":"deep5","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-5","key":"deep5","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-6","key":"deep5","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-7","key":"deep5","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep5 user-8","key":"deep5","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 us","key":"deep6","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 ca","key":"deep6","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 us-beta","key":"deep6","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 ca-beta","key":"deep6","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 anonymous","key":"deep6","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-3","key":"deep6","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-4","key":"deep6","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-5","key":"deep6","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-6","key":"deep6","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-7","key":"deep6","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep6 user-8","key":"deep6","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 us","key":"deep7","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 ca","key":"deep7","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 us-beta","key":"deep7","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 ca-beta","key":"deep7","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 anonymous","key":"deep7","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-3","key":"deep7","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-4","key":"deep7","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-5","key":"deep7","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-6","key":"deep7","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-7","key":"deep7","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep7 user-8","key":"deep7","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 us","key":"deep8","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 ca","key":"deep8","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 us-beta","key":"deep8","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 ca-beta","key":"deep8","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 anonymous","key":"deep8","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-3","key":"deep8","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-4","key":"deep8","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-5","key":"deep8","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-6","key":"deep8","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-7","key":"deep8","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep8 user-8","key":"deep8","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 us","key":"deep9","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 ca","key":"deep9","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 us-beta","key":"deep9","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 ca-beta","key":"deep9","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 anonymous","key":"deep9","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-3","key":"deep9","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-4","key":"deep9","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-5","key":"deep9","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-6","key":"deep9","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-7","key":"deep9","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"deep9 user-8","key":"deep9","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"gone:child us","key":"gone:child","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child ca","key":"gone:child","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child us-beta","key":"gone:child","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child ca-beta","key":"gone:child","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child anonymous","key":"gone:child","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-3","key":"gone:child","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-4","key":"gone:child","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-5","key":"gone:child","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-6","key":"gone:child","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-7","key":"gone:child","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"gone:child user-8","key":"gone:child","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-a us","key":"loop-a","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a ca","key":"loop-a","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a us-beta","key":"loop-a","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a ca-beta","key":"loop-a","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a anonymous","key":"loop-a","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-3","key":"loop-a","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-4","key":"loop-a","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-5","key":"loop-a","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-6","key":"loop-a","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-7","key":"loop-a","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-a user-8","key":"loop-a","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"flag_disabled"}},
+    {"name":"loop-b us","key":"loop-b","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b ca","key":"loop-b","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b us-beta","key":"loop-b","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b ca-beta","key":"loop-b","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b anonymous","key":"loop-b","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-3","key":"loop-b","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-4","key":"loop-b","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-5","key":"loop-b","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-6","key":"loop-b","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-7","key":"loop-b","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"loop-b user-8","key":"loop-b","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout us","key":"off-checkout","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout ca","key":"off-checkout","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout us-beta","key":"off-checkout","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout ca-beta","key":"off-checkout","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout anonymous","key":"off-checkout","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-3","key":"off-checkout","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-4","key":"off-checkout","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-5","key":"off-checkout","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-6","key":"off-checkout","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-7","key":"off-checkout","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout user-8","key":"off-checkout","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on us","key":"off-checkout-on","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on ca","key":"off-checkout-on","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on us-beta","key":"off-checkout-on","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on ca-beta","key":"off-checkout-on","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on anonymous","key":"off-checkout-on","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-3","key":"off-checkout-on","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-4","key":"off-checkout-on","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-5","key":"off-checkout-on","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-6","key":"off-checkout-on","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-7","key":"off-checkout-on","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on user-8","key":"off-checkout-on","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods us","key":"off-checkout-on:payment-methods","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods ca","key":"off-checkout-on:payment-methods","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods us-beta","key":"off-checkout-on:payment-methods","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods ca-beta","key":"off-checkout-on:payment-methods","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods anonymous","key":"off-checkout-on:payment-methods","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-3","key":"off-checkout-on:payment-methods","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-4","key":"off-checkout-on:payment-methods","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-5","key":"off-checkout-on:payment-methods","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-6","key":"off-checkout-on:payment-methods","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-7","key":"off-checkout-on:payment-methods","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout-on:payment-methods user-8","key":"off-checkout-on:payment-methods","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"new"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods us","key":"off-checkout:payment-methods","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods ca","key":"off-checkout:payment-methods","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods us-beta","key":"off-checkout:payment-methods","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods ca-beta","key":"off-checkout:payment-methods","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods anonymous","key":"off-checkout:payment-methods","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-3","key":"off-checkout:payment-methods","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-4","key":"off-checkout:payment-methods","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-5","key":"off-checkout:payment-methods","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-6","key":"off-checkout:payment-methods","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-7","key":"off-checkout:payment-methods","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"off-checkout:payment-methods user-8","key":"off-checkout:payment-methods","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"old"},"reason":"flag_disabled"}},
+    {"name":"page-size us","key":"page-size","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":0},"reason":"rule_match","ruleId":"us"}},
+    {"name":"page-size ca","key":"page-size","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size us-beta","key":"page-size","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"number","value":0},"reason":"rule_match","ruleId":"us"}},
+    {"name":"page-size ca-beta","key":"page-size","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size anonymous","key":"page-size","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":0},"reason":"rule_match","ruleId":"us"}},
+    {"name":"page-size user-3","key":"page-size","context":{"userId":"user-3"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size user-4","key":"page-size","context":{"userId":"user-4"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size user-5","key":"page-size","context":{"userId":"user-5"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size user-6","key":"page-size","context":{"userId":"user-6"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size user-7","key":"page-size","context":{"userId":"user-7"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size user-8","key":"page-size","context":{"userId":"user-8"},"expected":{"serve":{"kind":"number","value":25},"reason":"fallthrough"}},
+    {"name":"page-size:infinite us","key":"page-size:infinite","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite ca","key":"page-size:infinite","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite us-beta","key":"page-size:infinite","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite ca-beta","key":"page-size:infinite","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite anonymous","key":"page-size:infinite","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-3","key":"page-size:infinite","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-4","key":"page-size:infinite","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-5","key":"page-size:infinite","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-6","key":"page-size:infinite","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-7","key":"page-size:infinite","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"page-size:infinite user-8","key":"page-size:infinite","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout us","key":"rollout","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout ca","key":"rollout","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout us-beta","key":"rollout","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"rollout ca-beta","key":"rollout","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"rollout anonymous","key":"rollout","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"fallthrough"}},
+    {"name":"rollout user-3","key":"rollout","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"rollout user-4","key":"rollout","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout user-5","key":"rollout","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout user-6","key":"rollout","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"rollout user-7","key":"rollout","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"fallthrough"}},
+    {"name":"rollout user-8","key":"rollout","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child us","key":"rollout:child","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child ca","key":"rollout:child","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child us-beta","key":"rollout:child","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"rollout:child ca-beta","key":"rollout:child","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"rollout:child anonymous","key":"rollout:child","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child user-3","key":"rollout:child","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"rollout:child user-4","key":"rollout:child","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child user-5","key":"rollout:child","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"rollout:child user-6","key":"rollout:child","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"rollout:child user-7","key":"rollout:child","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":false},"reason":"flag_disabled"}},
+    {"name":"rollout:child user-8","key":"rollout:child","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search us","key":"search","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"rule_match","ruleId":"us"}},
+    {"name":"search ca","key":"search","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search us-beta","key":"search","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"rule_match","ruleId":"us"}},
+    {"name":"search ca-beta","key":"search","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search anonymous","key":"search","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"rule_match","ruleId":"us"}},
+    {"name":"search user-3","key":"search","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search user-4","key":"search","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search user-5","key":"search","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search user-6","key":"search","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search user-7","key":"search","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search user-8","key":"search","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search-off us","key":"search-off","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off ca","key":"search-off","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off us-beta","key":"search-off","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off ca-beta","key":"search-off","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off anonymous","key":"search-off","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-3","key":"search-off","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-4","key":"search-off","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-5","key":"search-off","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-6","key":"search-off","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-7","key":"search-off","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off user-8","key":"search-off","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"search-off:limit us","key":"search-off:limit","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit ca","key":"search-off:limit","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit us-beta","key":"search-off:limit","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit ca-beta","key":"search-off:limit","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit anonymous","key":"search-off:limit","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-3","key":"search-off:limit","context":{"userId":"user-3"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-4","key":"search-off:limit","context":{"userId":"user-4"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-5","key":"search-off:limit","context":{"userId":"user-5"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-6","key":"search-off:limit","context":{"userId":"user-6"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-7","key":"search-off:limit","context":{"userId":"user-7"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-off:limit user-8","key":"search-off:limit","context":{"userId":"user-8"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search-weighted us","key":"search-weighted","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted ca","key":"search-weighted","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted us-beta","key":"search-weighted","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted ca-beta","key":"search-weighted","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted anonymous","key":"search-weighted","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-3","key":"search-weighted","context":{"userId":"user-3"},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-4","key":"search-weighted","context":{"userId":"user-4"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-5","key":"search-weighted","context":{"userId":"user-5"},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-6","key":"search-weighted","context":{"userId":"user-6"},"expected":{"serve":{"kind":"variant","value":"semantic"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-7","key":"search-weighted","context":{"userId":"user-7"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search-weighted user-8","key":"search-weighted","context":{"userId":"user-8"},"expected":{"serve":{"kind":"variant","value":"control"},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit us","key":"search-weighted:limit","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit ca","key":"search-weighted:limit","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit us-beta","key":"search-weighted:limit","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit ca-beta","key":"search-weighted:limit","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit anonymous","key":"search-weighted:limit","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-3","key":"search-weighted:limit","context":{"userId":"user-3"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-4","key":"search-weighted:limit","context":{"userId":"user-4"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-5","key":"search-weighted:limit","context":{"userId":"user-5"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-6","key":"search-weighted:limit","context":{"userId":"user-6"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-7","key":"search-weighted:limit","context":{"userId":"user-7"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search-weighted:limit user-8","key":"search-weighted:limit","context":{"userId":"user-8"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit us","key":"search:limit","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit ca","key":"search:limit","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit us-beta","key":"search:limit","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit ca-beta","key":"search:limit","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit anonymous","key":"search:limit","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-3","key":"search:limit","context":{"userId":"user-3"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-4","key":"search:limit","context":{"userId":"user-4"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-5","key":"search:limit","context":{"userId":"user-5"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-6","key":"search:limit","context":{"userId":"user-6"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-7","key":"search:limit","context":{"userId":"user-7"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit user-8","key":"search:limit","context":{"userId":"user-8"},"expected":{"serve":{"kind":"number","value":10},"reason":"fallthrough"}},
+    {"name":"search:limit-off us","key":"search:limit-off","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":50},"reason":"flag_disabled"}},
+    {"name":"search:limit-off ca","key":"search:limit-off","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off us-beta","key":"search:limit-off","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"number","value":50},"reason":"flag_disabled"}},
+    {"name":"search:limit-off ca-beta","key":"search:limit-off","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off anonymous","key":"search:limit-off","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"number","value":50},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-3","key":"search:limit-off","context":{"userId":"user-3"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-4","key":"search:limit-off","context":{"userId":"user-4"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-5","key":"search:limit-off","context":{"userId":"user-5"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-6","key":"search:limit-off","context":{"userId":"user-6"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-7","key":"search:limit-off","context":{"userId":"user-7"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:limit-off user-8","key":"search:limit-off","context":{"userId":"user-8"},"expected":{"serve":{"kind":"number","value":10},"reason":"flag_disabled"}},
+    {"name":"search:semantic-only us","key":"search:semantic-only","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only ca","key":"search:semantic-only","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only us-beta","key":"search:semantic-only","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only ca-beta","key":"search:semantic-only","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only anonymous","key":"search:semantic-only","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-3","key":"search:semantic-only","context":{"userId":"user-3"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-4","key":"search:semantic-only","context":{"userId":"user-4"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-5","key":"search:semantic-only","context":{"userId":"user-5"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-6","key":"search:semantic-only","context":{"userId":"user-6"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-7","key":"search:semantic-only","context":{"userId":"user-7"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"search:semantic-only user-8","key":"search:semantic-only","context":{"userId":"user-8"},"expected":{"serve":{"kind":"boolean","value":true},"reason":"fallthrough"}},
+    {"name":"self us","key":"self","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self ca","key":"self","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self us-beta","key":"self","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self ca-beta","key":"self","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self anonymous","key":"self","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-3","key":"self","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-4","key":"self","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-5","key":"self","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-6","key":"self","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-7","key":"self","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"self user-8","key":"self","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"flag_disabled"}},
+    {"name":"theme us","key":"theme","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme ca","key":"theme","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme us-beta","key":"theme","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme ca-beta","key":"theme","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme anonymous","key":"theme","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-3","key":"theme","context":{"userId":"user-3"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-4","key":"theme","context":{"userId":"user-4"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-5","key":"theme","context":{"userId":"user-5"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-6","key":"theme","context":{"userId":"user-6"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-7","key":"theme","context":{"userId":"user-7"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme user-8","key":"theme","context":{"userId":"user-8"},"expected":{"serve":{"kind":"json","value":{"dark":false}},"reason":"fallthrough"}},
+    {"name":"theme:accent us","key":"theme:accent","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"json","value":{"color":"red"}},"reason":"rule_match","ruleId":"us"}},
+    {"name":"theme:accent ca","key":"theme:accent","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent us-beta","key":"theme:accent","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"json","value":{"color":"red"}},"reason":"rule_match","ruleId":"us"}},
+    {"name":"theme:accent ca-beta","key":"theme:accent","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent anonymous","key":"theme:accent","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"json","value":{"color":"red"}},"reason":"rule_match","ruleId":"us"}},
+    {"name":"theme:accent user-3","key":"theme:accent","context":{"userId":"user-3"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent user-4","key":"theme:accent","context":{"userId":"user-4"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent user-5","key":"theme:accent","context":{"userId":"user-5"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent user-6","key":"theme:accent","context":{"userId":"user-6"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent user-7","key":"theme:accent","context":{"userId":"user-7"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"theme:accent user-8","key":"theme:accent","context":{"userId":"user-8"},"expected":{"serve":{"kind":"json","value":null},"reason":"fallthrough"}},
+    {"name":"missing:child us","key":"missing:child","context":{"userId":"user-1","attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child ca","key":"missing:child","context":{"userId":"user-1","attributes":{"country":"CA"}},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child us-beta","key":"missing:child","context":{"userId":"user-2","attributes":{"country":"US","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child ca-beta","key":"missing:child","context":{"userId":"user-2","attributes":{"country":"CA","beta":true}},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child anonymous","key":"missing:child","context":{"attributes":{"country":"US"}},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-3","key":"missing:child","context":{"userId":"user-3"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-4","key":"missing:child","context":{"userId":"user-4"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-5","key":"missing:child","context":{"userId":"user-5"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-6","key":"missing:child","context":{"userId":"user-6"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-7","key":"missing:child","context":{"userId":"user-7"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}},
+    {"name":"missing:child user-8","key":"missing:child","context":{"userId":"user-8"},"expected":{"serve":{"kind":"disabled"},"reason":"not_found"}}
+  ],
+  "wire": [
+    {"name":"matrix","parent":{"key":"checkout","matrix":{"false":"old","true":"new"}},"valid":true},
+    {"name":"no matrix","parent":{"key":"checkout"},"valid":true},
+    {"name":"null matrix","parent":{"key":"checkout","matrix":null},"valid":true},
+    {"name":"empty matrix","parent":{"key":"checkout","matrix":{}},"valid":true},
+    {"name":"extra fields","parent":{"key":"checkout","note":1},"valid":true},
+    {"name":"null parent","parent":null,"valid":false},
+    {"name":"string parent","parent":"checkout","valid":false},
+    {"name":"empty key","parent":{"key":""},"valid":false},
+    {"name":"blank key","parent":{"key":"  "},"valid":false},
+    {"name":"reserved key","parent":{"key":"__proto__"},"valid":false},
+    {"name":"numeric key","parent":{"key":1},"valid":false},
+    {"name":"array matrix","parent":{"key":"checkout","matrix":["old"]},"valid":false},
+    {"name":"unknown variant","parent":{"key":"checkout","matrix":{"true":"unknown"}},"valid":false},
+    {"name":"wrong value type","parent":{"key":"checkout","matrix":{"true":true}},"valid":false},
+    {"name":"reserved matrix key","parent":{"key":"checkout","matrix":{"__proto__":"old"}},"valid":false}
+  ]
+}

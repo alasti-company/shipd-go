@@ -388,26 +388,120 @@ func evaluate(s *snapshot, key string, ctx EvaluationContext, fallback any) Eval
 		return r
 	}
 	r.FlagType = f.Type
-	r.Value = f.Default
-	if !f.Enabled {
-		r.Reason = "flag_disabled"
-		return r
+	var o outcome
+	if f.Parent == nil {
+		o = evaluateOwn(s, key, &f, ctx)
+	} else {
+		o = (&parentWalk{s: s, ctx: ctx}).evaluate(key)
 	}
-	chosen := f.Fallthrough
-	r.Reason = "fallthrough"
-	for _, rule := range f.Rules {
+	r.Value = f.Default
+	if o.served {
+		r.Value = o.value
+	}
+	r.Reason = o.reason
+	r.RuleID = o.ruleID
+	return r
+}
+
+// outcome is one flag's evaluation. Without a served value, callers get the
+// flag's default.
+type outcome struct {
+	value  any
+	served bool
+	reason string
+	ruleID string
+}
+
+// evaluateOwn applies a flag's own toggle, rules, and fallthrough.
+func evaluateOwn(s *snapshot, key string, f *flag, ctx EvaluationContext) outcome {
+	if !f.Enabled {
+		return outcome{reason: "flag_disabled"}
+	}
+	chosen := &f.Fallthrough
+	o := outcome{reason: "fallthrough"}
+	for i := range f.Rules {
+		rule := &f.Rules[i]
 		if all(rule.Conditions, key, ctx, s.Segments, 0) && (rule.Serve.Kind != "weighted" || unit(ctx, rule.Serve.Attribute) != "") {
-			chosen = rule.Serve
-			r.Reason = "rule_match"
-			r.RuleID = rule.ID
+			chosen = &rule.Serve
+			o.reason = "rule_match"
+			o.ruleID = rule.ID
 			break
 		}
 	}
-	chosen = resolve(chosen, key, ctx)
-	if chosen.Kind != "disabled" {
-		r.Value = chosen.Value
+	resolved := resolve(*chosen, key, ctx)
+	o.value, o.served = resolved.Value, resolved.Kind != "disabled"
+	return o
+}
+
+// maxDependencyDepth bounds a parent chain, matching the TypeScript evaluator.
+const maxDependencyDepth = 32
+
+// parentWalk evaluates a nested flag after its ancestors, for one context.
+// It fails closed on a missing parent, a parent cycle, or a chain that is too deep.
+type parentWalk struct {
+	s      *snapshot
+	ctx    EvaluationContext
+	active map[string]bool
+}
+
+func (w *parentWalk) evaluate(key string) outcome {
+	f, ok := w.s.Flags[key]
+	if !ok {
+		return outcome{reason: "not_found"}
 	}
-	return r
+	if f.Parent == nil {
+		return evaluateOwn(w.s, key, &f, w.ctx)
+	}
+	parent, ok := w.s.Flags[f.Parent.Key]
+	if !ok {
+		return outcome{reason: "flag_disabled"}
+	}
+	parentResult, ok := w.dependency(key, f.Parent.Key)
+	if !ok {
+		return outcome{reason: "flag_disabled"}
+	}
+	parentValue := parent.Default
+	if parentResult.served {
+		parentValue = parentResult.value
+	}
+	// A parent that is off, or stopped by its own parent, passes nobody.
+	evaluated := parentResult.reason == "rule_match" || parentResult.reason == "fallthrough"
+	if !evaluated || (parent.Type == "boolean" && parentValue != true) || !f.Enabled {
+		value, served := matrixValueFor(&f, parentValue)
+		return outcome{value: value, served: served, reason: "flag_disabled"}
+	}
+	return evaluateOwn(w.s, key, &f, w.ctx)
+}
+
+// dependency evaluates parentKey while key is on the path. It reports false
+// when the parent is already on the path (a cycle) or the path is too deep.
+func (w *parentWalk) dependency(key, parentKey string) (outcome, bool) {
+	if w.active == nil {
+		w.active = make(map[string]bool)
+	}
+	if !w.active[key] {
+		w.active[key] = true
+		defer delete(w.active, key)
+	}
+	if w.active[parentKey] || len(w.active) > maxDependencyDepth {
+		return outcome{}, false
+	}
+	return w.evaluate(parentKey), true
+}
+
+// matrixValueFor looks up the parentMatrix entry for the parent's value.
+func matrixValueFor(f *flag, parentValue any) (any, bool) {
+	var entry string
+	switch v := parentValue.(type) {
+	case bool:
+		entry = strconv.FormatBool(v)
+	case string:
+		entry = v
+	default:
+		return nil, false
+	}
+	value, ok := f.Parent.Matrix[entry]
+	return value, ok
 }
 
 func nonfinite(v any) bool {

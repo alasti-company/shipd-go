@@ -117,6 +117,16 @@ type flag struct {
 	Rules       []rule   `json:"rules"`
 	Fallthrough serve    `json:"fallthrough"`
 	Version     int64    `json:"version"`
+	// Parent nests the flag under another flag of the same snapshot.
+	Parent *flagParent `json:"parent"`
+}
+
+// flagParent is a parent funnel. A context must pass the parent before the
+// nested flag's toggle and rules apply. Matrix maps the parent's value ("true",
+// "false", or a variant name) to the value served when the flag is not evaluated.
+type flagParent struct {
+	Key    string         `json:"key"`
+	Matrix map[string]any `json:"matrix"`
 }
 type rule struct {
 	ID         string      `json:"id"`

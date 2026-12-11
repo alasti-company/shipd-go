@@ -135,6 +135,11 @@ from this checkout. Missing flags use the defaults from the example.
 - Supports all attribute operators, percentage rollouts, AND/OR groups,
   compiled audiences, explicit audience IDs, and weighted variations.
 - FNV-1a bucketing uses UTF-16 code units, matching TypeScript rollout cohorts.
+- Nested flags evaluate after their parent for the same context. A boolean parent
+  passes a context when it is on and serves `true`; a variant, number, or JSON
+  parent passes when it is on. Otherwise, or when the nested flag is off, the
+  nested flag serves its `parentMatrix` entry for the parent's value, or its
+  default, with reason `flag_disabled`. A missing parent or a parent cycle fails closed.
 - Malformed snapshots and unsupported schema versions are rejected as a whole.
   Delayed responses never replace a snapshot with a lower version.
 - JSON results are detached from client state; decoded numbers are `float64`.
@@ -235,6 +240,23 @@ Author definitions with `config.ShipdConfig` from `github.com/alasti-company/shi
 Install the CLI with `npm install -g @shipdit/cli` (Node.js 22.12+), then run
 `shipd login`, `shipd diff`, and `shipd push`. Your Go application does not need
 Node.js at runtime. Validate definitions in your own tests with `Config.Validate()`.
+
+### Nested flags
+
+Set `Parent` and an optional `ParentMatrix` to nest a flag under another flag in
+the same config. The nested flag's key is the parent's key, a colon, and a name:
+
+```go
+"new-checkout:payment-methods": {
+    Parent:       "new-checkout",
+    Type:         "variant",
+    Variants:     []string{"new", "old"},
+    Default:      "new",
+    ParentMatrix: map[string]any{"false": "old", "true": "new"},
+},
+```
+
+Evaluate it by its full key, as with any flag. See [config/README.md](config/README.md#nested-flags).
 
 ### Rules in code
 

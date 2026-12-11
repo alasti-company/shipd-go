@@ -1,17 +1,32 @@
 package shipd
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"math"
+	"net/http"
 	"os"
 	"reflect"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
 func TestSharedEvaluationParity(t *testing.T) {
-	data, err := os.ReadFile("testdata/evaluation.json")
+	testEvaluationFixture(t, "testdata/evaluation.json")
+}
+
+// TestNestedFlagParity compares parent funnels with @shipd/core's evaluator.
+// scripts/generate-nested-flags.mjs regenerates the fixture.
+func TestNestedFlagParity(t *testing.T) {
+	testEvaluationFixture(t, "testdata/nested-flags.json")
+}
+
+func testEvaluationFixture(t *testing.T, path string) {
+	t.Helper()
+	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,6 +54,9 @@ func TestSharedEvaluationParity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if len(fixture.Cases) == 0 {
+		t.Fatal("fixture has no cases")
+	}
 	for _, c := range fixture.Cases {
 		t.Run(c.Name, func(t *testing.T) {
 			ctx := EvaluationContext{Attributes: c.Context.Attributes, SegmentIDs: c.Context.SegmentIDs}
@@ -61,6 +79,74 @@ func TestSharedEvaluationParity(t *testing.T) {
 		})
 	}
 }
+
+func TestNestedFlagWireValidation(t *testing.T) {
+	data, err := os.ReadFile("testdata/nested-flags.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fixture struct {
+		Snapshot map[string]any `json:"snapshot"`
+		Wire     []struct {
+			Name   string `json:"name"`
+			Parent any    `json:"parent"`
+			Valid  bool   `json:"valid"`
+		} `json:"wire"`
+	}
+	if err := json.Unmarshal(data, &fixture); err != nil {
+		t.Fatal(err)
+	}
+	const child = "checkout:payment-methods"
+	for _, c := range fixture.Wire {
+		t.Run(c.Name, func(t *testing.T) {
+			fixture.Snapshot["flags"].(map[string]any)[child].(map[string]any)["parent"] = c.Parent
+			raw, err := json.Marshal(fixture.Snapshot)
+			if err != nil {
+				t.Fatal(err)
+			}
+			s, err := parseSnapshot(raw)
+			if (err == nil) != c.Valid {
+				t.Fatalf("parseSnapshot() = %v, want valid=%v", err, c.Valid)
+			}
+			if err == nil && s.Flags[child].Parent.Key != "checkout" {
+				t.Fatalf("parent = %+v", s.Flags[child].Parent)
+			}
+		})
+	}
+	// Matrix keys the parent cannot serve are kept; they are never looked up.
+	parsed, err := parseSnapshot([]byte(strings.Replace(wire(1, true), `"rules":[]`, `"rules":[],"parent":{"key":"other","matrix":{"maybe":false}}`, 1)))
+	if err != nil || !reflect.DeepEqual(parsed.Flags["new-checkout"].Parent, &flagParent{Key: "other", Matrix: map[string]any{"maybe": false}}) {
+		t.Fatalf("got %+v, %v", parsed, err)
+	}
+}
+
+func TestNestedFlagFollowsParentToggle(t *testing.T) {
+	var parentEnabled atomic.Bool
+	parentEnabled.Store(true)
+	var version atomic.Int64
+	c, _ := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, `{"projectId":"p","environmentId":"e","environmentKey":"production","version":%d,"generatedAt":"","flags":{
+			"checkout":{"type":"boolean","enabled":%t,"default":false,"rules":[],"fallthrough":{"kind":"boolean","value":true}},
+			"checkout:express":{"type":"boolean","enabled":true,"default":false,"rules":[],"fallthrough":{"kind":"boolean","value":true},"parent":{"key":"checkout"}}}}`,
+			version.Add(1), parentEnabled.Load())
+	}, Options{DisableEvents: true})
+	ctx := context.Background()
+	if err := c.Ready(ctx); err != nil {
+		t.Fatal(err)
+	}
+	user := EvaluationContext{UserID: "user-1"}
+	if !c.IsEnabled("checkout:express", user) {
+		t.Fatal("nested flag should follow a parent that is on")
+	}
+	parentEnabled.Store(false)
+	if err := c.Refresh(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := c.Evaluate("checkout:express", user); r.Value != false || r.Reason != "flag_disabled" {
+		t.Fatalf("turning off the parent should turn off the nested flag: %+v", r)
+	}
+}
+
 func TestSnapshotRejectsMalformedData(t *testing.T) {
 	original := wire(1, true)
 	for name, data := range map[string]string{

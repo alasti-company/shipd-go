@@ -291,6 +291,10 @@ func parseSnapshot(data []byte) (*snapshot, error) {
 		if !validValue(kind, f["default"]) {
 			f["default"] = syntheticDefault(kind, variants)
 		}
+		if p, exists := f["parent"]; exists && !normalizeParent(p, kind, variants) {
+			// Never evaluate a nested flag without its funnel.
+			return nil, ErrMalformedSnapshot
+		}
 	}
 	if v, exists := raw["segments"]; exists {
 		segments, ok := object(v)
@@ -324,6 +328,48 @@ func parseSnapshot(data []byte) (*snapshot, error) {
 		return nil, ErrMalformedSnapshot
 	}
 	return &result, nil
+}
+
+// normalizeParent validates a flag's parent funnel in place. Matrix values must
+// be values the nested flag can serve; an empty matrix is dropped.
+func normalizeParent(v any, kind string, variants []any) bool {
+	p, ok := object(v)
+	if !ok {
+		return false
+	}
+	key := str(p["key"])
+	if jsTrim(key) == "" || key == "__proto__" {
+		return false
+	}
+	matrix, exists := p["matrix"]
+	if !exists || matrix == nil {
+		delete(p, "matrix")
+		return true
+	}
+	entries, ok := object(matrix)
+	if !ok {
+		return false
+	}
+	for parentValue, value := range entries {
+		if parentValue == "__proto__" || !matrixValue(kind, value, variants) {
+			return false
+		}
+	}
+	if len(entries) == 0 {
+		delete(p, "matrix")
+	}
+	return true
+}
+func matrixValue(kind string, v any, variants []any) bool {
+	if kind == "variant" && len(variants) > 0 {
+		for _, variant := range variants {
+			if variant == v {
+				return true
+			}
+		}
+		return false
+	}
+	return validValue(kind, v)
 }
 func rCopyCondition(r map[string]any) map[string]any {
 	c := make(map[string]any)
